@@ -59,7 +59,7 @@ function toMathTag(tag: 'inlinemath' | 'blockmath', expr: string): string {
     // swallowing the rest of the paragraph as (dropped) children. Lowercase
     // custom tags are never treated as HTML blocks, so they stay inline and
     // self-close. The override is registered lowercase in FLAVOR_OVERRIDES.
-    return `<${tag} expr=${JSON.stringify(expr)} />`
+    return `<${tag} expr=${JSON.stringify(expr.replace(/\s*\n\s*/g, ' '))} />`
 }
 
 function preprocessMath(source: string): string {

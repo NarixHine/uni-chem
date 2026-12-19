@@ -13,7 +13,7 @@ Rules:
 
 /**
  * Generate a concise conversation title from the opening user message,
- * including image-only messages (the flash-lite model is vision-capable).
+ * including image-only messages.
  * Returns `null` when there is no usable content or the model call fails so
  * callers can fall back to the truncated-prompt placeholder.
  */
@@ -25,6 +25,7 @@ export async function generateConversationTitle(messages: UIMessage[]): Promise<
 
         const { text } = await generateText({
             model: TITLE_MODEL,
+            reasoning: 'medium',
             instructions: TITLE_INSTRUCTIONS,
             messages: [{ role: 'user', content: firstUser.content }],
         })

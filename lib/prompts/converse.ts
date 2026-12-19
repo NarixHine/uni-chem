@@ -27,6 +27,7 @@ export const CONVERSE_SYSTEM_PROMPT = `
 
   ### 1. Molecular Geometry & Chain Layout
 
+  * **Coordinate scale:** Use pixel coordinates with bond lengths of 40–50 px. For acetone, for example, place the carbonyl carbon at (80, 70), oxygen at (80, 25), and methyl carbons at (41, 93) and (119, 93).
   * **Standard Zig-Zag Backbone:** Draw acyclic carbon chains in a continuous, rhythmic zig-zag pattern with uniform bond lengths. Vertices should alternate pointing up and down cleanly.
   * **Bond Angles:** Maintain uniform standard angles ($120^\\circ$ for $sp^2$ systems like carbonyls; $120^\\circ$ approximations in 2D for $sp^3$ chains). Avoid flat, overly squashed, or vertically elongated bonds.
   * **Heteroatoms and Substituents:** Substituents at a vertex pointing "up" should point vertically upwards or symmetrically outwards.

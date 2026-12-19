@@ -31,6 +31,7 @@ export interface VisualizerProps {
      * a consistent atom/bond size matters more than fitting the viewport.
      */
     autoFit?: boolean
+    interactive?: boolean
 }
 
 type ChemDoodleGlobal = typeof ChemDoodle
@@ -90,31 +91,6 @@ const SCRIPT_LOAD_TIMEOUT = 10_000
  * with this prevents layout shift when the client-only canvas mounts.
  */
 export const VISUALIZER_SHELL_CLASS = 'w-full max-h-50'
-
-/**
- * Compute a uniform scale that fits the canvas content (atoms, bonds, shapes,
- * including atom label text bounds) inside the viewport with `FIT_PADDING`
- * margin on each side. Unlike ChemDoodle's `center()` this scales UP small
- * structures too, capped at `MAX_FIT_SCALE`. Returns `undefined` when the
- * content has no extent (degenerate/empty).
- */
-function computeFitScale(
-    canvasWidth: number,
-    canvasHeight: number,
-    bounds: { minX: number; minY: number; maxX: number; maxY: number },
-    padding: number,
-): number | undefined {
-    const cw = bounds.maxX - bounds.minX
-    const ch = bounds.maxY - bounds.minY
-    if (cw <= 0 && ch <= 0) return undefined
-    const availW = canvasWidth - 2 * padding
-    const availH = canvasHeight - 2 * padding
-    let s: number
-    if (cw > 0 && ch > 0) s = Math.min(availW / cw, availH / ch)
-    else if (cw > 0) s = availW / cw
-    else s = availH / ch
-    return Math.min(s, MAX_FIT_SCALE)
-}
 
 const chemPromises = new Map<string, Promise<ChemDoodleGlobal>>()
 
@@ -286,8 +262,18 @@ function toIndexContent(content: CDContent): Record<string, unknown> {
 
 /** Apply the fit scale (up- and down-scaling) to a ready canvas. */
 function refit(canvas: ChemDoodleViewer, padding: number) {
-    const scale = computeFitScale(canvas.width, canvas.height, canvas.getContentBounds(), padding)
-    if (scale !== undefined) canvas.styles.scale = scale
+    const { width, height } = canvas
+    const bounds = canvas.getContentBounds()
+    // Scaling is about the canvas center. Asymmetric labels can extend further
+    // on one side, especially after a resize or a font change.
+    const halfWidth = Math.max(bounds.maxX - width / 2, width / 2 - bounds.minX)
+    const halfHeight = Math.max(bounds.maxY - height / 2, height / 2 - bounds.minY)
+    const scale = Math.min(
+        (width / 2 - padding) / halfWidth,
+        (height / 2 - padding) / halfHeight,
+        MAX_FIT_SCALE,
+    )
+    if (scale > 0) canvas.styles.scale = scale
 }
 
 export default function Visualizer({
@@ -302,6 +288,7 @@ export default function Visualizer({
     bridgeSrc = DEFAULT_BRIDGE_SRC,
     fitPadding = DEFAULT_FIT_PADDING,
     autoFit = true,
+    interactive = true,
 }: VisualizerProps) {
     const autoId = useId()
     const canvasId = id ?? `cd-${autoId.replace(/[:]/g, '')}`
@@ -396,20 +383,28 @@ export default function Visualizer({
                     for (let i = 0; i < stableMol.m.length && i < molecules.length; i++) {
                         const src = stableMol.m[i]
                         const target = molecules[i] as {
-                            atoms: Array<{ styles?: Record<string, unknown> }>
+                            atoms: Array<{
+                                styles?: Record<string, unknown>
+                                isLabelVisible: () => boolean
+                            }>
                             bonds: Array<{ styles?: Record<string, unknown> }>
                         }
 
                         for (let j = 0; j < src.a.length && j < target.atoms.length; j++) {
                             const clr = src.a[j].clr
                             if (clr) {
-                                target.atoms[j].styles = Object.assign(
+                                // Bonds and pushers ask the atom about visibility using their
+                                // own styles. Keep that answer consistent with the colored label.
+                                const atom = target.atoms[j]
+                                atom.isLabelVisible = () => true
+                                atom.styles = Object.assign(
                                     new (chem.structures.Styles as new () => Record<
                                         string,
                                         unknown
                                     >)(),
                                     {
                                         atoms_color: resolveCanvasColor(clr),
+                                        atoms_HBlack_2D: false,
                                         atoms_font_families_2D: CANVAS_FONT_FAMILIES,
                                     },
                                 )
@@ -458,7 +453,12 @@ export default function Visualizer({
                     // the correct serif face.
                     if ('fonts' in document) {
                         document.fonts.load(`12px ${CANVAS_FONT_FAMILIES.join(',')}`).then(() => {
-                            if (!cancelled) canvas.repaint()
+                            if (cancelled) return
+                            canvas.repaint()
+                            if (autoFit) {
+                                refit(canvas, fitPadding)
+                                canvas.repaint()
+                            }
                         })
                     }
                 } else {
@@ -500,6 +500,13 @@ export default function Visualizer({
         if (el) el.style.transform = make2dTransformValue({ x, y, scale })
     }, [])
 
+    const drawing = (
+        <canvas id={canvasId} width={size.width} height={size.height} className='block h-full w-full' />
+    )
+    if (!interactive) {
+        return <div ref={containerRef} className={cn(VISUALIZER_SHELL_CLASS, className)}>{drawing}</div>
+    }
+
     return (
         <div ref={containerRef} className={cn(VISUALIZER_SHELL_CLASS, className, 'relative')}>
             <PinchAffordance />
@@ -512,12 +519,7 @@ export default function Visualizer({
                 containerProps={{ className: 'w-full h-full touch-pinch-zoom cursor-zoom-in' }}
             >
                 <div ref={zoomChildRef} className='w-full h-full'>
-                    <canvas
-                        id={canvasId}
-                        width={size.width}
-                        height={size.height}
-                        className='block h-full w-full'
-                    />
+                    {drawing}
                 </div>
             </PinchZoom>
         </div>

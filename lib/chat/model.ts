@@ -1,14 +1,3 @@
-/**
- * Model selection for the chat backend.
- *
- * `google/gemini-3.7-flash` is a fast, inexpensive model with solid
- * output (ChemDoodle molecules) and strong chemistry reasoning, both
- * critical for the flavored-Markdown + Visualizer pipeline.
- */
-export const CHAT_MODEL = 'google/gemini-3.7-flash'
-
-/**
- * Smaller, cheaper model used for background tasks like generating a
- * concise conversation title from the opening exchange.
- */
-export const TITLE_MODEL = 'google/gemini-3.5-flash-lite'
+// Pin the dated checkpoint so a change to the Gateway alias cannot switch models.
+export const CHAT_MODEL = 'deepseek/deepseek-v4.1-flash-1214'
+export const TITLE_MODEL = CHAT_MODEL

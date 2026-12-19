@@ -49,15 +49,25 @@ export function EngageComposer() {
 
     const expanded = input.includes('\n')
 
+    const caret = useRef<number | null>(null)
     const prevExpanded = useRef(expanded)
     useEffect(() => {
         if (prevExpanded.current === expanded) return
         prevExpanded.current = expanded
         const el = expanded ? textAreaRef.current : lineInputRef.current
         el?.focus()
-        const len = el?.value.length ?? 0
-        el?.setSelectionRange(len, len)
+        const position = caret.current ?? el?.value.length ?? 0
+        el?.setSelectionRange(position, position)
+        caret.current = null
     }, [expanded])
+
+    function insertMultiline(field: HTMLInputElement, text: string) {
+        const start = field.selectionStart ?? field.value.length
+        const end = field.selectionEnd ?? start
+        const inserted = text.replaceAll('\r\n', '\n')
+        caret.current = start + inserted.length
+        setInput(field.value.slice(0, start) + inserted + field.value.slice(end))
+    }
 
     const submit = () => {
         const prompt = input.trim()
@@ -71,6 +81,7 @@ export function EngageComposer() {
     }
 
     const onTextAreaKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+        if (e.nativeEvent.isComposing || e.keyCode === 229) return
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault()
             submit()
@@ -78,9 +89,10 @@ export function EngageComposer() {
     }
 
     const onInputKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.nativeEvent.isComposing || e.keyCode === 229) return
         if (e.key === 'Enter' && e.shiftKey) {
             e.preventDefault()
-            setInput(prev => `${prev}\n`)
+            insertMultiline(e.currentTarget, '\n')
             return
         }
         if (e.key === 'Enter') {
@@ -108,7 +120,7 @@ export function EngageComposer() {
         const text = e.clipboardData.getData('text')
         if (text.includes('\n')) {
             e.preventDefault()
-            setInput(prev => prev + text)
+            insertMultiline(e.currentTarget, text)
         }
     }
 

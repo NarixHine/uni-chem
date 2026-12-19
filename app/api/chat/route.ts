@@ -26,14 +26,7 @@ export async function POST(req: Request) {
         model: CHAT_MODEL,
         instructions: CONVERSE_SYSTEM_PROMPT,
         messages: await convertToModelMessages(messages),
-        reasoning: 'high',
-        providerOptions: {
-            google: {
-                thinkingConfig: {
-                    includeThoughts: true,
-                },
-            },
-        },
+        reasoning: 'medium',
     })
 
     return createUIMessageStreamResponse({

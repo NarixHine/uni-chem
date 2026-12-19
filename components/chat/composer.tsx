@@ -26,15 +26,25 @@ export function Composer() {
     const streaming = status === 'streaming' || status === 'submitted'
     const expanded = input.includes('\n')
 
+    const caret = useRef<number | null>(null)
     const prevExpanded = useRef(expanded)
     useEffect(() => {
         if (prevExpanded.current === expanded) return
         prevExpanded.current = expanded
         const el = expanded ? textAreaRef.current : lineInputRef.current
         el?.focus()
-        const len = el?.value.length ?? 0
-        el?.setSelectionRange(len, len)
+        const position = caret.current ?? el?.value.length ?? 0
+        el?.setSelectionRange(position, position)
+        caret.current = null
     }, [expanded])
+
+    function insertMultiline(field: HTMLInputElement, text: string) {
+        const start = field.selectionStart ?? field.value.length
+        const end = field.selectionEnd ?? start
+        const inserted = text.replaceAll('\r\n', '\n')
+        caret.current = start + inserted.length
+        setInput(field.value.slice(0, start) + inserted + field.value.slice(end))
+    }
 
     const submit = () => {
         if (!ready) return
@@ -54,6 +64,7 @@ export function Composer() {
     }
 
     const onTextAreaKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+        if (e.nativeEvent.isComposing || e.keyCode === 229) return
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault()
             submit()
@@ -61,9 +72,10 @@ export function Composer() {
     }
 
     const onInputKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.nativeEvent.isComposing || e.keyCode === 229) return
         if (e.key === 'Enter' && e.shiftKey) {
             e.preventDefault()
-            setInput(prev => `${prev}\n`)
+            insertMultiline(e.currentTarget, '\n')
             return
         }
         if (e.key === 'Enter') {
@@ -91,7 +103,7 @@ export function Composer() {
         const text = e.clipboardData.getData('text')
         if (text.includes('\n')) {
             e.preventDefault()
-            setInput(prev => prev + text)
+            insertMultiline(e.currentTarget, text)
         }
     }
 
@@ -101,7 +113,7 @@ export function Composer() {
             isIconOnly
             isDisabled={!ready}
             variant='ghost'
-            aria-label='Attach images'
+            aria-label='添加图片'
             size='lg'
             onPress={() => fileInputRef.current?.click()}
             className='size-9 rounded-full'
@@ -115,7 +127,7 @@ export function Composer() {
             type='button'
             isIconOnly
             variant='secondary'
-            aria-label='Stop streaming'
+            aria-label='停止回答'
             onPress={() => stop()}
             size='lg'
             className='size-9 rounded-full'
@@ -129,7 +141,7 @@ export function Composer() {
             isDisabled={!ready || (input.trim().length === 0 && attachments.length === 0)}
             size='lg'
             variant='primary'
-            aria-label='Send message'
+            aria-label='发送问题'
             className='size-9 rounded-full'
         >
             <ArrowUpIcon className='size-4' weight='bold' />
@@ -143,7 +155,7 @@ export function Composer() {
                 <div className='flex flex-col rounded-3xl border border-border bg-surface shadow-none'>
                     <TextArea
                         ref={textAreaRef}
-                        aria-label='Message'
+                        aria-label='问题'
                         value={input}
                         onChange={e => setInput(e.target.value)}
                         onKeyDown={onTextAreaKeyDown}
@@ -162,7 +174,7 @@ export function Composer() {
                 <div className='flex items-center gap-2 rounded-full border border-border bg-surface shadow-none py-1.5 pl-5 pr-2'>
                     <Input
                         ref={lineInputRef}
-                        aria-label='Message'
+                        aria-label='问题'
                         value={input}
                         onChange={e => setInput(e.target.value)}
                         onKeyDown={onInputKeyDown}

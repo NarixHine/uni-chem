@@ -34,7 +34,7 @@ export function Math({ expr, block, className }: MathProps) {
     const Tag = block ? 'div' : 'span'
     return (
         <Tag
-            className={cn('[text-decoration:inherit]', className)}
+            className={cn('[text-decoration:inherit]', block && 'overflow-x-auto', className)}
             dangerouslySetInnerHTML={{ __html: html }}
         />
     )

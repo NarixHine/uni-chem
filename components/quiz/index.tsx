@@ -6,7 +6,7 @@ import cn from 'cnfast'
 import { useMemo, useState } from 'react'
 import { Math } from '../markdown/math'
 import Visualizer from '../visualizer'
-import { PaperPlaneRightIcon } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react'
 
 export interface QuizData {
     mode: 'one' | 'some'
@@ -34,6 +34,7 @@ const optionOverrides = {
             canvasStyle: { backgroundColor: 'transparent' },
             fitPadding: 6,
             autoFit: false,
+            interactive: false,
         },
     },
     inlinemath: { component: Math },
@@ -89,6 +90,8 @@ export function Quiz({ data, className }: QuizProps) {
         })
     }
 
+    const correct = selected.size === answerSet.size && [...answerSet].every(c => selected.has(c))
+
     return (
         <Card variant='transparent' className={cn('my-8 rounded-lg p-0 shadow-none', className)}>
             <Card.Header className='flex-row items-center gap-2'>
@@ -119,6 +122,7 @@ export function Quiz({ data, className }: QuizProps) {
                             key={opt.letter}
                             variant='ghost'
                             fullWidth
+                            aria-pressed={isSelected}
                             isDisabled={submitted}
                             onPress={() => toggle(opt.letter)}
                             className={
@@ -147,7 +151,7 @@ export function Quiz({ data, className }: QuizProps) {
                             >
                                 {showMissed ? '漏' : opt.letter}
                             </span>
-                            <div className='text-wrap not-prose max-w-none flex-1 text-left'>
+                            <div className='not-prose min-w-0 flex-1 overflow-x-auto text-left text-wrap'>
                                 <OptionMarkdown>{opt.content}</OptionMarkdown>
                             </div>
                         </Button>
@@ -160,14 +164,25 @@ export function Quiz({ data, className }: QuizProps) {
                     <Button
                         variant='primary'
                         size='sm'
-                        className={'rounded-lg'}
+                        className='rounded-lg'
                         isDisabled={selected.size === 0}
                         onPress={() => setSubmitted(true)}
                     >
-                        <PaperPlaneRightIcon /> 提交
+                        核对答案
                     </Button>
                 ) : (
                     <div className='flex flex-col gap-4'>
+                        <div className='flex flex-wrap items-center justify-between gap-2'>
+                            <p role='status' className='text-sm font-semibold'>
+                                {correct ? '回答正确' : `正确答案为 ${[...answerSet].join('、')}`}
+                            </p>
+                            <Button size='sm' variant='ghost' onPress={() => {
+                                setSelected(new Set())
+                                setSubmitted(false)
+                            }}>
+                                <ArrowCounterClockwiseIcon />再试一次
+                            </Button>
+                        </div>
                         {quiz.explanation && (
                             <div className='flex flex-col gap-2'>
                                 <span className='text-sm font-bold tracking-wider text-muted'>
