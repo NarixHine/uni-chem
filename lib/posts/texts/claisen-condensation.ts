@@ -214,7 +214,7 @@ export const CLAISEN_CONDENSATION_TEXT = `
   }
   :::
 
-  羰基是吸电子基团，夹在两个羰基中间的<ce style="color: var(--chem-amber);">氢</ce>酸性很强。碱性<ce style="color: var(--chem-green);">烷氧负离子</ce>可夺取该 <ce style="color: var(--chem-blue);">$α$-碳原子</ce>上的另一个<ce style="color: var(--chem-amber);">质子</ce>，生成稳定的共轭烯醇负离子。
+  <span id="deprotonation">羰基是吸电子基团</span>，夹在两个羰基中间的<ce style="color: var(--chem-amber);">氢</ce>酸性很强。碱性<ce style="color: var(--chem-green);">烷氧负离子</ce>可夺取该 <ce style="color: var(--chem-blue);">$α$-碳原子</ce>上的另一个<ce style="color: var(--chem-amber);">质子</ce>，生成稳定的共轭烯醇负离子。
 
   :::
   {

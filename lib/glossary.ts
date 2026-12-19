@@ -11,6 +11,29 @@ export interface GlossaryEntry {
 
 export const glossary: GlossaryEntry[] = [
     {
+        term: '诱导效应',
+        definition: '**诱导效应**\n\n由原子或基团吸引电子的能力不同引起，沿 $σ$ 键传递的电子云偏移。一般随距离增大而迅速减弱。',
+    },
+    {
+        term: '超共轭效应',
+        aliases: ['超共轭'],
+        definition: '**超共轭效应**\n\n$σ$ 键上的电子参与离域的现象。例如乙基正离子中，甲基上取向适宜的 $\\mathrm{C{-}H}$ 键可向相邻正碳的空 $p$ 轨道提供电子密度。',
+    },
+    {
+        term: '极限结构',
+        aliases: ['共振式'],
+        definition: '**极限结构**\n\n原子排列相同而电子分布不同的各个经典结构。真实的微粒是它们的共振杂化体，各式之间不存在化学平衡。',
+    },
+    {
+        term: '芳香性',
+        definition: '**芳香性**\n\n环状共轭使体系具有的特殊稳定性。对于共面、连续共轭的简单单环，$π$ 电子数为 $4n+2$（$n=0,1,2,\\ldots$）时具有芳香性。',
+    },
+    {
+        term: '共轭酸碱',
+        aliases: ['共轭酸', '共轭碱'],
+        definition: '**共轭酸碱对**\n\n酸失去一个质子得到它的共轭碱，碱结合一个质子得到它的共轭酸。如 $\\mathrm{NH_4^+}$ 与 $\\mathrm{NH_3}$。',
+    },
+    {
         term: '亲电反应',
         aliases: ['亲电试剂', '亲电'],
         definition:
@@ -82,7 +105,9 @@ for (const entry of glossary) {
 // Longest first so e.g. `$α\text{-H}$` wins over a shorter overlapping alias.
 matchables.sort((a, b) => b.escaped.length - a.escaped.length)
 
-const pattern = matchables.length ? new RegExp(matchables.map(m => m.escaped).join('|'), 'g') : null
+// Leave links, headings, formulas and quiz bodies to their own renderers.
+const protectedMarkup = /\[[^\]\n]*\]\([^)]+\)|<h[1-6]\b[^>]*>.*?<\/h[1-6]>|\$\$[\s\S]*?\$\$|\$[^$\n]+\$|\|\|\|[\s\S]*?\|\|\|/
+const pattern = new RegExp([protectedMarkup.source, ...matchables.map(m => m.escaped)].join('|'), 'g')
 
 /** Direct string → entry map for O(1) lookup from both match strings and terms. */
 const stringToEntry = new Map<string, GlossaryEntry>()
@@ -107,7 +132,6 @@ export function preprocessGlossary(
     source: string,
     seen: Set<GlossaryEntry> = new Set(),
 ): string {
-    if (!pattern) return source
     pattern.lastIndex = 0
     return source.replace(pattern, match => {
         const entry = stringToEntry.get(match)

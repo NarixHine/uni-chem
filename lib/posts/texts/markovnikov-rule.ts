@@ -1,7 +1,7 @@
 export const MARKOVNIKOV_RULE_TEXT = `
   丙烯与 $\\text{HBr}$ 加成，主要生成 $2$-溴丙烷，仅生成少量 $1$-溴丙烷。即不对称烯烃与卤化氢加成时，氢原子主要加在双键两端含氢较多的碳原子上，称为**马氏规则**。
 
-  该反应为亲电加成。碳碳双键的 $π$ 电子对与<ce style="color: var(--chem-amber);">氢原子</ce>成键，$\\text{H}{-}\\text{Br}$ 键异裂生成<ce style="color: var(--chem-green);">溴离子</ce>。根据成键位置的不同，可能产生两种碳正离子中间体。
+  <span id="propene">该反应为亲电加成</span>。碳碳双键的 $π$ 电子对与<ce style="color: var(--chem-amber);">氢原子</ce>成键，$\\text{H}{-}\\text{Br}$ 键异裂生成<ce style="color: var(--chem-green);">溴离子</ce>。根据成键位置的不同，可能产生两种碳正离子中间体。
 
   :::
   {
@@ -83,7 +83,7 @@ export const MARKOVNIKOV_RULE_TEXT = `
   }
   :::
 
-  上图中，<ce style="color: var(--chem-amber);">氢原子</ce>加在<ce style="color: var(--chem-blue);">末端碳原子</ce>上，生成的<ce style="color: var(--chem-rust);">正碳</ce>与两个甲基相连。下图中，<ce style="color: var(--chem-blue);">正碳</ce>仅与一个乙基相连。由于烷基的给电子诱导效应及[超共轭效应](/learn/hyperconjugation)，二级碳正离子较一级碳正离子稳定，形成前者的活化能较低。
+  上图中，<ce style="color: var(--chem-amber);">氢原子</ce>加在<ce style="color: var(--chem-blue);">末端碳原子</ce>上，生成的<ce style="color: var(--chem-rust);">正碳</ce>与两个甲基相连。下图中，<ce style="color: var(--chem-blue);">正碳</ce>仅与一个乙基相连。由于烷基的给电子诱导效应及超共轭效应，二级碳正离子较一级碳正离子稳定，形成前者的活化能较低。
 
   <ce style="color: var(--chem-green);">溴离子</ce>再以孤对电子进攻<ce style="color: var(--chem-rust);">正碳</ce>，生成 $2$-溴丙烷。
 
@@ -127,7 +127,7 @@ export const MARKOVNIKOV_RULE_TEXT = `
   }
   :::
 
-  对于双键两端含氢数相等的烯烃，也可通过比较[碳正离子中间体的稳定性](/learn/carbanion-carbocation-stability)判断加成方向。
+  对于双键两端含氢数相等的烯烃，也可通过比较[碳正离子中间体的稳定性](/learn/carbanion-carbocation-stability#alkyl)判断加成方向。
 
   ||| one A
   Q

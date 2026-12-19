@@ -1,5 +1,5 @@
 export const ACIDITY_BASICITY_TEXT = `
-  乙酸与乙醇均含羟基。乙酸能使碳酸氢钠溶液放出 $\\text{CO}_2$，乙醇则不能。
+  乙酸和乙醇都含有羟基，为什么乙酸的酸性比乙醇强得多？
 
   :::
   {
@@ -36,17 +36,19 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  按[勃朗斯特酸碱理论](/learn/lewis-theory)，$\\mathrm{CH_3COOH}$ 给出<ce style="color: var(--chem-amber);">$\\mathrm H^+$</ce>，即得其**共轭碱** $\\mathrm{CH_3COO^-}$。反之，$\\mathrm{CH_3COOH}$ 为 $\\mathrm{CH_3COO^-}$ 的**共轭酸**。
+  <h3 id="conjugate">酸的强弱与共轭碱的稳定性</h3>
+
+  以乙酸为例，羟基上的<ce style="color: var(--chem-amber);">氢原子</ce>以 $\\mathrm H^+$ 的形式离去时，$\\mathrm{O{-}H}$ 键的一对电子留在氧原子上，生成乙酸根离子。
 
   $$\\mathrm{CH_3COOH\\rightleftharpoons CH_3COO^-+H^+}$$
 
-  一定温度下，水溶液中
+  乙酸和乙酸根离子相差一个质子，互为共轭酸碱。乙酸越容易失去质子，乙酸根离子就越不容易结合质子。一定温度下，水溶液中
 
   $$K_\\mathrm a(\\mathrm{HA})K_\\mathrm b(\\mathrm{A^-})=K_\\mathrm w$$
 
-  故**酸性越强，其共轭碱的碱性越弱**。
+  故**酸性越强，共轭碱的碱性越弱**。若某一基团能使失去质子后生成的负离子比原分子得到更多的稳定，就有利于电离，酸性也就越强。
 
-  若某一因素对共轭碱的稳定作用大于对原酸的稳定作用，电离便更容易。以下依次为乙醇、苯酚及乙酸的共轭碱。以 $\\mathrm{Et}$、$\\mathrm{Ph}$、$\\mathrm{Me}$ 分别表示乙基、苯基和甲基。
+  我们在乙醇和乙酸之间再加入苯酚作比较。以下依次是乙醇、苯酚和乙酸失去羟基上的质子后得到的共轭碱。
 
   :::
   {
@@ -153,6 +155,8 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
+  因此，苯酚失去质子后，负电荷比乙醇失去质子后分散，**苯酚的酸性强于乙醇**。
+
   $\\mathrm{CH_3COO^-}$ 则有两种等价的极限结构：
 
   :::
@@ -191,13 +195,13 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  $\\mathrm{C_6H_5O^-}$ 的[极限结构](/learn/resonance)虽多，负电荷位于碳上的各式贡献较小。$\\mathrm{CH_3COO^-}$ 的负电荷由两个氧等分，[两根碳氧键等长](/learn/bond-order)。故
+  苯氧负离子虽能画出更多极限结构，但负电荷位于碳原子上的各式贡献较小。乙酸根离子的负电荷则由两个电负性较大的氧原子等分，因而**乙酸的酸性又强于苯酚**。以下用 $\\mathrm{Et}$、$\\mathrm{Ph}$、$\\mathrm{Me}$ 分别表示乙基、苯基和甲基。
 
   $$\\small \\begin{aligned}\\text{酸性}\\quad &\\mathrm{EtOH\\lt PhOH\\lt MeCOOH}\\\\ \\text{碱性}\\quad &\\mathrm{EtO^-\\gt PhO^-\\gt MeCOO^-}\\end{aligned}$$
 
-  **诱导效应与共轭效应**
+  <h3 id="induction">氯原子的位置与羧酸的酸性</h3>
 
-  以下三种羧酸根离子中，两根碳氧键均等价。
+  以下依次是 $2$-氯丙酸、$3$-氯丙酸和丙酸的共轭碱。三者的负电荷都由两个氧原子等分，这三种羧酸的酸性差别又是怎样产生的？
 
   :::
   {
@@ -255,9 +259,11 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  <ce style="color: var(--chem-green);">$\\mathrm{Cl}$</ce> 的[吸电子诱导效应](/learn/inductive-effect)使羧酸根稳定，且随距离增大而减弱。故相应羧酸的 $K_\\mathrm a$ 由左至右依次减小。
+  <ce style="color: var(--chem-green);">氯原子</ce>通过吸电子诱导效应牵引羧酸根的电子，使负电荷进一步分散。氯原子距离羧基越近，这一作用越显著。因此共轭碱由左至右越来越不稳定，**酸性为 $2$-氯丙酸 $>$ $3$-氯丙酸 $>$ 丙酸**。
 
-  间、对硝基苯酚的共轭碱如下。对位的 $\\mathrm{{-}NO_2}$ 距离较远，对硝基苯酚的酸性却较强。
+  <h3 id="nitrophenol">间硝基苯酚与对硝基苯酚</h3>
+
+  若仅考虑诱导效应，间硝基苯酚中硝基离羟基较近，酸性应较强。事实上却是对硝基苯酚酸性较强。对比二者的共轭碱：
 
   :::
   {
@@ -318,7 +324,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  由[苯环取代基定位效应](/learn/directing-group)可知，$\\mathrm{{-}OH}$ 使邻、对位电子云密度增大。电离成<ce style="color: var(--chem-blue);">$\\mathrm{{-}O^-}$</ce> 后，给电子作用更强。
+  我们在[「苯环取代基定位效应」](/learn/directing-group#phenol)中已经画过苯酚的共振式。将羟基改成<ce style="color: var(--chem-blue);">$\\mathrm{{-}O^-}$</ce>，同样可以画出邻、对位带负电荷的极限结构。以对硝基苯氧负离子为例：
 
   :::
   {
@@ -411,11 +417,15 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  与[对氰基苄基负离子](/learn/carbanion-carbocation-stability)类似，第二式中<ce style="color: var(--chem-rust);">对位碳原子</ce>的孤对电子可进一步向<ce style="color: var(--chem-green);">硝基</ce>离域。间位则无相应的极限结构。故苯酚及其两种硝基取代物的 $K_\\mathrm a$ 满足 $K_\\mathrm a(p)\\gt K_\\mathrm a(m)\\gt K_\\mathrm a(\\mathrm{PhOH})$。
+  第二式中，<ce style="color: var(--chem-rust);">对位碳原子</ce>上的孤对电子可进一步向<ce style="color: var(--chem-green);">硝基</ce>离域，与[对氰基苄基负离子](/learn/carbanion-carbocation-stability#benzyl)相似。间位的硝基则不能这样分散负电荷。
 
-  **碳氢键的酸性**
+  两者的硝基均有吸电子诱导效应，对位的硝基还可通过共轭稳定苯氧负离子。因此**酸性为对硝基苯酚 $>$ 间硝基苯酚 $>$ 苯酚**。
 
-  [「羟醛缩合」](/learn/aldol-condensation)中，$\\mathrm{CH_3CHO}$ 失去 $α\\text{-H}$，负电荷可由[碳、氧两原子分担](/learn/carbanion-carbocation-stability)。$2,4$-戊二酮有两种 $α\\text{-H}$。
+  <h3 id="dicarbonyl">两个羰基之间的氢为什么容易电离？</h3>
+
+  以上讨论的是 $\\mathrm{O{-}H}$ 键。如果换成 $\\mathrm{C{-}H}$ 键，氢原子以 $\\mathrm H^+$ 离去后，电子对就留在碳原子上。比较不同位置氢原子的酸性，也就要比较[所得碳负离子的稳定性](/learn/carbanion-carbocation-stability#enolate)。
+
+  以 $2,4$-戊二酮为例，<ce style="color: var(--chem-amber);">甲基</ce>和<ce style="color: var(--chem-blue);">亚甲基</ce>上的氢都是 $α\\text{-H}$。
 
   :::
   {
@@ -443,7 +453,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  <ce style="color: var(--chem-amber);">$\\mathrm{{-}CH_3}$</ce> 失去 $\\mathrm H^+$，因中间的 $\\mathrm{{-}CH_2{-}}$ 使[共轭中断](/learn/conjugation)，负电荷只能分散至一个羰基氧上。
+  <ce style="color: var(--chem-amber);">$\\mathrm{{-}CH_3}$</ce> 失去 $\\mathrm H^+$，因中间的 $\\mathrm{{-}CH_2{-}}$ 使共轭中断，负电荷只能分散至一个羰基氧上。
 
   :::
   {
@@ -563,7 +573,9 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  故亚甲基上的氢酸性较强。[「Claisen 缩合」](/learn/claisen-condensation)中 $\\mathrm{CH_3COCH_2COOC_2H_5}$ 易失去两个羰基之间的氢，原因相同。
+  后者的负电荷分散得更充分，所得负离子更稳定，故**亚甲基上的氢比甲基上的氢酸性强**。[「Claisen 缩合」中产物再失去一个质子](/learn/claisen-condensation#deprotonation)，也是由于这个氢恰好处在两个羰基之间。
+
+  <h3 id="hybridization">乙炔、乙烯和乙烷的酸性</h3>
 
   乙炔、乙烯、乙烷各失去一个质子后，负电荷均集中在碳原子上。
 
@@ -601,95 +613,15 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  <ce style="color: var(--chem-blue);">负碳</ce>的孤对电子所占杂化轨道的 $s$ 成分越多，电子平均离核越近，负离子越稳定。故酸性为
+  三者均不能借助共轭分散负电荷。区别在于，<ce style="color: var(--chem-blue);">负碳</ce>的孤对电子依次处于 $sp$、$sp^2$、$sp^3$ 杂化轨道上。轨道中 $s$ 成分越多，电子平均离核越近，碳负离子越稳定。因此酸性为
 
   $$\\small \\underset{sp\\ (50\\%)}{\\mathrm{HC{\\equiv}CH}}\\gt\\underset{sp^2\\ (33\\%)}{\\mathrm{H_2C{=}CH_2}}\\gt\\underset{sp^3\\ (25\\%)}{\\mathrm{CH_3CH_3}}$$
 
-  但乙炔的酸性仍弱于水，故不能用 $\\mathrm{NaOH}$ 水溶液制取乙炔钠。相反，
+  <h3 id="basicity">由共轭酸的酸性比较碱性</h3>
 
-  $$\\small \\mathrm{HC{\\equiv}C^-+H_2O\\to HC{\\equiv}CH+OH^-}$$
+  比较乙酸和乙醇的酸性时，我们考察的是失去质子后的负离子。反过来，比较氨和苯胺的碱性，就要考察它们结合质子后的阳离子。
 
-  **质子转移的方向**
-
-  [「酸碱理论」](/learn/lewis-theory)中，$\\text{HCO}_3^-$ 既可给出质子，又可接受质子。
-
-  :::
-  {
-    "m": [
-      {
-        "a": [
-          {"x": 55, "y": 60, "l": "C"},
-          {"x": 55, "y": 12, "l": "O"},
-          {"x": 13, "y": 84, "l": "O", "clr": "var(--chem-blue)"},
-          {"x": 97, "y": 84, "l": "O", "clr": "var(--chem-rust)"}
-        ],
-        "b": [
-          {"b": 0, "e": 1, "o": 2},
-          {"b": 0, "e": 2, "o": 1},
-          {"b": 0, "e": 3, "o": 1}
-        ]
-      },
-      {
-        "a": [
-          {"x": 255, "y": 60, "l": "C"},
-          {"x": 255, "y": 12, "l": "O"},
-          {"x": 213, "y": 84, "l": "O", "clr": "var(--chem-blue)"},
-          {"x": 297, "y": 84, "l": "O", "clr": "var(--chem-rust)", "c": -1}
-        ],
-        "b": [
-          {"b": 0, "e": 1, "o": 2},
-          {"b": 0, "e": 2, "o": 1},
-          {"b": 0, "e": 3, "o": 1}
-        ]
-      },
-      {
-        "a": [
-          {"x": 455, "y": 60, "l": "C"},
-          {"x": 455, "y": 12, "l": "O"},
-          {"x": 413, "y": 84, "l": "O", "clr": "var(--chem-blue)", "c": -1},
-          {"x": 497, "y": 84, "l": "O", "clr": "var(--chem-rust)", "c": -1}
-        ],
-        "b": [
-          {"b": 0, "e": 1, "o": 2},
-          {"b": 0, "e": 2, "o": 1},
-          {"b": 0, "e": 3, "o": 1}
-        ]
-      }
-    ],
-    "s": [
-      {"t": "Line", "x1": 126, "x2": 183, "y1": 60, "y2": 60, "a": "equilibrium"},
-      {"t": "Line", "x1": 327, "x2": 383, "y1": 60, "y2": 60, "a": "equilibrium"}
-    ]
-  }
-  :::
-
-  苯酚与 $\\mathrm{Na_2CO_3}$ 溶液混合时，
-
-  $$\\mathrm{PhOH+CO_3^{2-}\\rightleftharpoons PhO^-+HCO_3^-}$$
-
-  将两酸的电离常数相除，约去 $[\\mathrm H^+]$，得
-
-  $$\\small K=\\frac{[\\mathrm{PhO^-}][\\mathrm{HCO_3^-}]}{[\\mathrm{PhOH}][\\mathrm{CO_3^{2-}}]}=\\frac{K_\\mathrm a(\\mathrm{PhOH})}{K_{\\mathrm a2}(\\mathrm{H_2CO_3})}$$
-
-  一般地，$\\text{HA}+\\text{B}^-\\rightleftharpoons\\text{A}^-+\\text{HB}$，令 $\\text{p}K_\\text{a}=-\\lg K_\\text{a}$，则
-
-  $$K=\\frac{K_\\text{a}(\\text{HA})}{K_\\text{a}(\\text{HB})}=10^{\\text{p}K_\\text{a}(\\text{HB})-\\text{p}K_\\text{a}(\\text{HA})}$$
-
-  $\\mathrm pK_\\mathrm a$ 越小，酸性越强。室温下，$\\mathrm{PhOH}$ 与 $\\mathrm{HCO_3^-}$ 的 $\\mathrm pK_\\mathrm a$ 分别约为 $10.0$ 和 $10.3$。
-
-  $$K\\approx10^{10.3-10.0}\\approx2$$
-
-  故等物质的量混合时反应并不完全。
-
-  若改用 $\\mathrm{NaHCO_3}$，$\\mathrm{HCO_3^-}$ 的共轭酸为 $\\mathrm{H_2CO_3}$。将溶解的 $\\mathrm{CO_2}$ 与 $\\mathrm{H_2CO_3}$ 合并计算，$\\mathrm pK_{\\mathrm a1}\\approx6.35$。
-
-  $$\\footnotesize \\begin{aligned}\\mathrm{PhOH}\\quad K&\\approx10^{6.35-10.0}\\approx2\\times10^{-4}\\\\ \\mathrm{MeCOOH}\\quad K&\\approx10^{6.35-4.76}\\approx39\\end{aligned}$$
-
-  故乙酸能使 $\\mathrm{NaHCO_3}$ 溶液放出 $\\mathrm{CO_2}$，苯酚、乙醇均无明显现象。
-
-  **氮原子的碱性**
-
-  比较碱性也可用其共轭酸的 $\\mathrm pK_\\mathrm a$。
+  通常用 $\\mathrm pK_\\mathrm a=-\\lg K_\\mathrm a$ 表示酸的强弱。$\\mathrm pK_\\mathrm a$ 越大，酸性越弱，所以**共轭酸的 $\\mathrm pK_\\mathrm a$ 越大，原来的碱越强**。室温下，
 
   $$\\underset{\\mathrm pK_\\mathrm a\\approx9.25}{\\mathrm{NH_4^+}}\\quad\\underset{\\mathrm pK_\\mathrm a\\approx4.6}{\\mathrm{C_6H_5NH_3^+}}$$
 
@@ -809,6 +741,10 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
+  可见，共轭使苯胺本身得到稳定，而苯胺结合质子后失去了这一作用，因而**苯胺比氨难结合质子**。
+
+  <h3 id="phenol-aniline">共轭对苯酚和苯胺的影响</h3>
+
   若在苯环与 $\\mathrm{{-}OH}$、$\\mathrm{{-}NH_2}$ 之间各插入一个<ce style="color: var(--chem-amber);">$\\mathrm{{-}CH_2{-}}$</ce>：
 
   :::
@@ -862,7 +798,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  [共轭中断](/learn/conjugation)后，苯甲醇失去 $\\mathrm H^+$，负电荷不能分散至苯环。苄胺结合 $\\mathrm H^+$ 则无须破坏共轭。故
+  共轭中断后，苯甲醇失去 $\\mathrm H^+$，负电荷不能分散至苯环。苄胺结合 $\\mathrm H^+$ 则无须破坏共轭。故
 
   $$\\begin{aligned}\\text{酸性}\\quad&\\mathrm{PhCH_2OH\\lt PhOH}\\\\ \\text{碱性}\\quad&\\mathrm{PhCH_2NH_2\\gt PhNH_2}\\end{aligned}$$
 
@@ -927,7 +863,9 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  $\\mathrm{{-}NO_2}$ 使苯氧负离子的负电荷进一步分散，也使苯胺中氮的孤对电子更易向苯环离域。故前者酸性增强，后者碱性减弱。
+  硝基使苯酚失去质子后生成的负离子更加稳定，故**对硝基苯酚比苯酚酸性强**。硝基又使苯胺中氮原子的孤对电子更易向苯环离域，更难与质子成键，故**对硝基苯胺比苯胺碱性弱**。
+
+  <h3 id="amide">乙酰胺中哪个原子较易结合质子？</h3>
 
   乙酰胺中，<ce style="color: var(--chem-blue);">氮原子的孤对电子</ce>与<ce style="color: var(--chem-rust);">羰基</ce>共轭。
 
@@ -969,7 +907,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  氮原子结合质子将破坏共轭。若由[羰基氧结合质子](/learn/esterification)，正电荷仍可由氧、氮分担。
+  氮原子结合质子将破坏共轭。若由羰基氧结合质子，正电荷仍可由氧、氮分担。
 
   :::
   {
@@ -1007,7 +945,9 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  故在强酸中，乙酰胺主要在羰基氧原子上质子化。
+  后者所得阳离子较稳定，故**乙酰胺的羰基氧比氨基氮更易结合质子**。
+
+  <h3 id="heterocycles">吡啶、吡咯和咪唑的碱性</h3>
 
   吡啶和吡咯中的氮原子均为 $sp^2$ 杂化。
 
@@ -1054,7 +994,7 @@ export const ACIDITY_BASICITY_TEXT = `
 
   <ce style="color: var(--chem-blue);">吡啶氮</ce>以一个 $p$ 电子参与共轭，孤对电子占据环平面内的 $sp^2$ 杂化轨道。<ce style="color: var(--chem-rust);">吡咯氮</ce>则以孤对电子和两个双键共形成六电子的共轭体系。
 
-  吡啶氮结合质子后仍保留[芳香性](/learn/aromaticity)，吡咯氮结合质子则破坏芳香性，故后者碱性很弱。
+  吡啶氮结合质子后，环上仍有 $6$ 个 $π$ 电子。吡咯氮若用这对孤对电子结合质子，环状共轭即中断，失去芳香性。因此**吡啶氮比吡咯氮碱性强**。
 
   咪唑中同时存在上述两种氮原子。
 
@@ -1125,7 +1065,9 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  咪唑与吡啶结合质子后均保留芳香性。前者还可由两个氮原子等价分担正电荷，故碱性较强。
+  吡啶和咪唑结合质子后都保留芳香性，咪唑鎓离子还可由两个氮原子等分正电荷。因此**咪唑的碱性又强于吡啶**。
+
+  <h3 id="hydration">水合对胺的碱性的影响</h3>
 
   水溶液中，胺的碱性并不随甲基数目依次增大。以下为三种胺的共轭酸。
 
@@ -1164,7 +1106,7 @@ export const ACIDITY_BASICITY_TEXT = `
 
   $$\\mathrm{Me_2NH\\gt MeNH_2\\gt Me_3N}$$
 
-  **同一分子中不同基团的电离**
+  <h3 id="glycine">甘氨酸的电离与等电点</h3>
 
   随溶液 $\\text{pH}$ 升高，甘氨酸的主要存在形式依次为：
 
@@ -1226,9 +1168,9 @@ export const ACIDITY_BASICITY_TEXT = `
 
   <ce style="color: var(--chem-rust);">$\\mathrm{{-}COOH}$</ce> 先电离，生成两性离子，继而<ce style="color: var(--chem-blue);">$\\mathrm{{-}NH_3^+}$</ce> 电离。将上图三者依次记为 $\\mathrm{H_2A^+}$、$\\mathrm{HA}$、$\\mathrm{A^-}$。
 
-  由 $K_\\mathrm a=[\\mathrm H^+][\\mathrm A^-]/[\\mathrm{HA}]$ 得
+  要判断某一 $\\mathrm{pH}$ 下哪种微粒最多，可将两级电离常数分别改写为
 
-  $$\\frac{[\\text{A}^-]}{[\\text{HA}]}=10^{\\text{pH}-\\text{p}K_\\text{a}}$$
+  $$\\begin{aligned}\\frac{[\\mathrm{HA}]}{[\\mathrm{H_2A^+}]}&=10^{\\mathrm{pH}-\\mathrm pK_{\\mathrm a1}}\\\\ \\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}&=10^{\\mathrm{pH}-\\mathrm pK_{\\mathrm a2}}\\end{aligned}$$
 
   甘氨酸的两级 $\\mathrm pK_\\mathrm a$ 约为 $2.3$ 和 $9.6$，故
 
@@ -1238,36 +1180,144 @@ export const ACIDITY_BASICITY_TEXT = `
 
   当 $[\\mathrm{H_2A^+}]=[\\mathrm{A^-}]$ 时，甘氨酸的平均净电荷为零，此时的 $\\mathrm{pH}$ 称为**等电点**（$\\mathrm{pI}$）。
 
+  将两级电离常数相乘，约去 $[\\mathrm{HA}]$，在等电点有
+
   $$K_{\\mathrm a1}K_{\\mathrm a2}=[\\mathrm H^+]^2\\frac{[\\mathrm A^-]}{[\\mathrm{H_2A^+}]}=[\\mathrm H^+]^2$$
 
   $$\\mathrm{pI}=\\frac{\\mathrm pK_{\\mathrm a1}+\\mathrm pK_{\\mathrm a2}}2\\approx5.95$$
 
   此时主要以 $\\mathrm{{}^+H_3NCH_2COO^-}$ 存在。
 
-  ||| one A
-  Q
-  下列物质的酸性最强的是：
-  Sol
-  氯原子具有吸电子诱导效应，使羧酸根离子稳定。诱导效应随距离增大迅速减弱，故酸性为 A $>$ B $>$ C。
-  A
-  $\\text{CH}_3\\text{CHClCOOH}$
-  B
-  $\\text{ClCH}_2\\text{CH}_2\\text{COOH}$
-  C
-  $\\text{CH}_3\\text{CH}_2\\text{COOH}$
-  |||
-
   ||| one C
   Q
-  已知在同一溶剂中酸性为 $\\text{HA}>\\text{HB}>\\text{HC}$。下列质子转移平衡中，平衡常数大于 $1$ 的是：
+  下图中①、②、③（自左至右）的蓝色亚甲基分别脱去 $\\mathrm H^+$ 或 $\\mathrm H^-$。哪些烃的共轭碱具有芳香性？哪些烃失去 $\\mathrm H^-$ 后所得的正离子具有芳香性？
+
+  :::
+  {
+    "m": [
+      {
+        "a": [
+          {"x": 0, "y": 14, "l": "C", "clr": "var(--chem-blue)"},
+          {"x": 44, "y": 90, "l": "C"},
+          {"x": -44, "y": 91, "l": "C"}
+        ],
+        "b": [
+          {"b": 0, "e": 1, "o": 1},
+          {"b": 1, "e": 2, "o": 2},
+          {"b": 2, "e": 0, "o": 1}
+        ]
+      },
+      {
+        "a": [
+          {"x": 200, "y": 14, "l": "C", "clr": "var(--chem-blue)"},
+          {"x": 249, "y": 49, "l": "C"},
+          {"x": 230, "y": 106, "l": "C"},
+          {"x": 170, "y": 106, "l": "C"},
+          {"x": 151, "y": 49, "l": "C"}
+        ],
+        "b": [
+          {"b": 0, "e": 1, "o": 1},
+          {"b": 1, "e": 2, "o": 2},
+          {"b": 2, "e": 3, "o": 1},
+          {"b": 3, "e": 4, "o": 2},
+          {"b": 4, "e": 0, "o": 1}
+        ]
+      },
+      {
+        "a": [
+          {"x": 400, "y": 14, "l": "C", "clr": "var(--chem-blue)"},
+          {"x": 440, "y": 33, "l": "C"},
+          {"x": 450, "y": 76, "l": "C"},
+          {"x": 422, "y": 111, "l": "C"},
+          {"x": 378, "y": 111, "l": "C"},
+          {"x": 350, "y": 76, "l": "C"},
+          {"x": 360, "y": 33, "l": "C"}
+        ],
+        "b": [
+          {"b": 0, "e": 1, "o": 1},
+          {"b": 1, "e": 2, "o": 2},
+          {"b": 2, "e": 3, "o": 1},
+          {"b": 3, "e": 4, "o": 2},
+          {"b": 4, "e": 5, "o": 1},
+          {"b": 5, "e": 6, "o": 2},
+          {"b": 6, "e": 0, "o": 1}
+        ]
+      }
+    ]
+  }
+  :::
+
   Sol
-  $\\text{C}^-$ 是最弱的酸 $\\text{HC}$ 的共轭碱，碱性最强，能夺取 $\\text{HA}$ 的质子。该平衡常数为 $K_\\text{a}(\\text{HA})/K_\\text{a}(\\text{HC})$。
+  失去 $\\mathrm H^+$，成键电子对留在碳上，三个环分别有 $4$、$6$、$8$ 个 $π$ 电子，故仅②的共轭碱具有芳香性。失去 $\\mathrm H^-$，成键电子对随氢离去，三个环分别有 $2$、$4$、$6$ 个 $π$ 电子，故①和③所得正离子具有芳香性。
   A
-  $\\text{HC}+\\text{A}^-\\rightleftharpoons\\text{C}^-+\\text{HA}$
+  ①和③，②
   B
-  $\\text{HB}+\\text{A}^-\\rightleftharpoons\\text{B}^-+\\text{HA}$
+  ②，③
   C
-  $\\text{HA}+\\text{C}^-\\rightleftharpoons\\text{A}^-+\\text{HC}$
+  ②，①和③
+  |||
+
+  ||| one A
+  Q
+  在吡啶的 $4$ 位引入二甲氨基后，蓝色氮原子的碱性如何变化？其结合质子后，正电荷还可分散到哪个原子上？
+
+  :::
+  {
+    "m": [
+      {
+        "a": [
+          {"x": 14, "y": 60, "l": "N", "clr": "var(--chem-blue)", "p": 1},
+          {"x": 39, "y": 104, "l": "C"},
+          {"x": 90, "y": 104, "l": "C"},
+          {"x": 116, "y": 60, "l": "C"},
+          {"x": 91, "y": 16, "l": "C"},
+          {"x": 39, "y": 16, "l": "C"}
+        ],
+        "b": [
+          {"b": 0, "e": 1, "o": 2},
+          {"b": 1, "e": 2, "o": 1},
+          {"b": 2, "e": 3, "o": 2},
+          {"b": 3, "e": 4, "o": 1},
+          {"b": 4, "e": 5, "o": 2},
+          {"b": 5, "e": 0, "o": 1}
+        ]
+      },
+      {
+        "a": [
+          {"x": 219, "y": 60, "l": "N", "clr": "var(--chem-blue)", "p": 1},
+          {"x": 244, "y": 104, "l": "C"},
+          {"x": 295, "y": 104, "l": "C"},
+          {"x": 321, "y": 60, "l": "C"},
+          {"x": 296, "y": 16, "l": "C"},
+          {"x": 244, "y": 16, "l": "C"},
+          {"x": 370, "y": 60, "l": "N", "clr": "var(--chem-rust)", "p": 1},
+          {"x": 395, "y": 17, "l": "C"},
+          {"x": 395, "y": 103, "l": "C"}
+        ],
+        "b": [
+          {"b": 0, "e": 1, "o": 2},
+          {"b": 1, "e": 2, "o": 1},
+          {"b": 2, "e": 3, "o": 2},
+          {"b": 3, "e": 4, "o": 1},
+          {"b": 4, "e": 5, "o": 2},
+          {"b": 5, "e": 0, "o": 1},
+          {"b": 3, "e": 6, "o": 1},
+          {"b": 6, "e": 7, "o": 1},
+          {"b": 6, "e": 8, "o": 1}
+        ]
+      }
+    ]
+  }
+  :::
+
+  Sol
+  吡啶氮结合质子后，二甲氨基氮的孤对电子可向环内离域。沿两根双键移动 $π$ 电子，可写出环内氮不带电、环外氮带正电的极限结构。与吡啶相比，取代后正电荷能进一步分散，故共轭酸更稳定，原碱的碱性增强。
+  A
+  增强，环外氮原子
+  B
+  减弱，环外氮原子
+  C
+  减弱，正电荷只能留在环内氮原子上
   |||
 
   ||| one A
@@ -1319,97 +1369,53 @@ export const ACIDITY_BASICITY_TEXT = `
   C
   二者相同
   |||
-  ||| one C
+
+  ||| one B
   Q
-  对氨基苯酚在 $\\text{pH}=7$ 的水溶液中主要以何种形式存在？已知其酚羟基和铵基的 $\\text{p}K_\\text{a}$ 分别约为 $10$、$5.5$。
+  下图为组氨酸在强酸性溶液中的主要存在形式。其羧基、质子化的咪唑环及 $α$-铵基的 $\\mathrm pK_\\mathrm a$ 依次为 $1.8$、$6.0$、$9.2$。其等电点约为多少？此时咪唑环主要带几个单位的正电荷？
+
+  :::
+  {
+    "m": [
+      {
+        "a": [
+          {"x": 0, "y": 35, "l": "N", "clr": "var(--chem-blue)", "c": 1},
+          {"x": 46, "y": 61, "l": "C"},
+          {"x": 46, "y": 113, "l": "C"},
+          {"x": 1, "y": 139, "l": "O", "clr": "var(--chem-rust)"},
+          {"x": 91, "y": 139, "l": "O", "clr": "var(--chem-rust)"},
+          {"x": 92, "y": 35, "l": "C"},
+          {"x": 141, "y": 61, "l": "C"},
+          {"x": 170, "y": 21, "l": "N", "clr": "var(--chem-green)", "c": 1},
+          {"x": 217, "y": 36, "l": "C"},
+          {"x": 217, "y": 86, "l": "N", "clr": "var(--chem-green)", "p": 1},
+          {"x": 170, "y": 101, "l": "C"}
+        ],
+        "b": [
+          {"b": 0, "e": 1, "o": 1},
+          {"b": 1, "e": 2, "o": 1},
+          {"b": 2, "e": 3, "o": 2},
+          {"b": 2, "e": 4, "o": 1},
+          {"b": 1, "e": 5, "o": 1},
+          {"b": 5, "e": 6, "o": 1},
+          {"b": 6, "e": 7, "o": 1},
+          {"b": 7, "e": 8, "o": 2},
+          {"b": 8, "e": 9, "o": 1},
+          {"b": 9, "e": 10, "o": 1},
+          {"b": 10, "e": 6, "o": 2}
+        ]
+      }
+    ]
+  }
+  :::
+
   Sol
-  $\\text{pH}>5.5$，铵基主要失去质子成为氨基。$\\text{pH}<10$，酚羟基主要保留质子。在此条件下以分子形式为主。
+  从完全质子化的组氨酸开始，每失去一个质子，净电荷依次由 $+2$ 变为 $+1$、$0$、$-1$。净电荷为零的微粒已失去羧基和咪唑鎓离子上的各一个质子，咪唑环呈电中性。与该微粒相邻的两级电离给出 $\\mathrm{pI}\\approx(6.0+9.2)/2=7.6$。
   A
-  :::
-  {
-    "m": [
-      {
-        "a": [
-          {"x": 34, "y": 25, "l": "C"},
-          {"x": 56, "y": 38, "l": "C"},
-          {"x": 56, "y": 63, "l": "C"},
-          {"x": 34, "y": 75, "l": "C"},
-          {"x": 13, "y": 63, "l": "C"},
-          {"x": 13, "y": 38, "l": "C"},
-          {"x": 34, "y": 0, "l": "O", "clr": "var(--chem-blue)", "p": 2},
-          {"x": 34, "y": 100, "l": "N", "clr": "var(--chem-green)", "c": 1}
-        ],
-        "b": [
-          {"b": 0, "e": 1, "o": 2},
-          {"b": 1, "e": 2, "o": 1},
-          {"b": 2, "e": 3, "o": 2},
-          {"b": 3, "e": 4, "o": 1},
-          {"b": 4, "e": 5, "o": 2},
-          {"b": 5, "e": 0, "o": 1},
-          {"b": 0, "e": 6, "o": 1},
-          {"b": 3, "e": 7, "o": 1}
-        ]
-      }
-    ]
-  }
-  :::
+  $3.9$，$1$
   B
-  :::
-  {
-    "m": [
-      {
-        "a": [
-          {"x": 34, "y": 25, "l": "C"},
-          {"x": 56, "y": 38, "l": "C"},
-          {"x": 56, "y": 63, "l": "C"},
-          {"x": 34, "y": 75, "l": "C"},
-          {"x": 13, "y": 63, "l": "C"},
-          {"x": 13, "y": 38, "l": "C"},
-          {"x": 34, "y": 0, "l": "O", "clr": "var(--chem-blue)", "c": -1, "p": 3},
-          {"x": 34, "y": 100, "l": "N", "clr": "var(--chem-green)", "p": 1}
-        ],
-        "b": [
-          {"b": 0, "e": 1, "o": 2},
-          {"b": 1, "e": 2, "o": 1},
-          {"b": 2, "e": 3, "o": 2},
-          {"b": 3, "e": 4, "o": 1},
-          {"b": 4, "e": 5, "o": 2},
-          {"b": 5, "e": 0, "o": 1},
-          {"b": 0, "e": 6, "o": 1},
-          {"b": 3, "e": 7, "o": 1}
-        ]
-      }
-    ]
-  }
-  :::
+  $7.6$，$0$
   C
-  :::
-  {
-    "m": [
-      {
-        "a": [
-          {"x": 34, "y": 25, "l": "C"},
-          {"x": 56, "y": 38, "l": "C"},
-          {"x": 56, "y": 63, "l": "C"},
-          {"x": 34, "y": 75, "l": "C"},
-          {"x": 13, "y": 63, "l": "C"},
-          {"x": 13, "y": 38, "l": "C"},
-          {"x": 34, "y": 0, "l": "O", "clr": "var(--chem-blue)", "p": 2},
-          {"x": 34, "y": 100, "l": "N", "clr": "var(--chem-green)", "p": 1}
-        ],
-        "b": [
-          {"b": 0, "e": 1, "o": 2},
-          {"b": 1, "e": 2, "o": 1},
-          {"b": 2, "e": 3, "o": 2},
-          {"b": 3, "e": 4, "o": 1},
-          {"b": 4, "e": 5, "o": 2},
-          {"b": 5, "e": 0, "o": 1},
-          {"b": 0, "e": 6, "o": 1},
-          {"b": 3, "e": 7, "o": 1}
-        ]
-      }
-    ]
-  }
-  :::
+  $5.5$，$0$
   |||
   `

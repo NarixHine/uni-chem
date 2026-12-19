@@ -63,7 +63,7 @@ export const ALDOL_CONDENSATION_TEXT = `
   
   以下逐步解析其反应机理：
   
-  在碱性条件下，催化剂中的<ce style="color:var(--chem-blue);">碱液氧原子</ce>夺取 $\\text{CH}_3\\text{CHO}$ 的活性 <ce style="color:var(--chem-rust);">$α\\text{-H}$</ce>，使 <ce style="color:var(--chem-green);">$α\\text{-C}$</ce> 上带有负电荷，生成烯醇负离子中间体并释放 $\\text{H}_2\\text{O}$。
+  <span id="enolate">在碱性条件下</span>，催化剂中的<ce style="color:var(--chem-blue);">碱液氧原子</ce>夺取 $\\text{CH}_3\\text{CHO}$ 的活性 <ce style="color:var(--chem-rust);">$α\\text{-H}$</ce>，使 <ce style="color:var(--chem-green);">$α\\text{-C}$</ce> 上带有负电荷，生成烯醇负离子中间体并释放 $\\text{H}_2\\text{O}$。
   
   :::
   {

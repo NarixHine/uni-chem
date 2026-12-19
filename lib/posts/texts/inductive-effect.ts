@@ -53,7 +53,7 @@ export const INDUCTIVE_EFFECT_TEXT = `
 
   亲电反应底物的电子云密度越大，反应越容易发生。例如，亲电芳香取代反应（$\\text{S}_\\text{E}\\text{Ar}$）中，不同取代基对苯环活性有显著影响，详见[「苯环取代基活化、钝化效应」](/learn/activating-group)。
 
-  酸性键（$\\text{C}-\\text{H}$ 键、$\\text{O}-\\text{H}$ 键等共价键）的极性越强，即电子云越远离 $\\text{H}$，越容易电离出质子，详见[「酸碱性强弱比较」](/learn/acidity-basicity)。
+  酸性键（$\\text{C}-\\text{H}$ 键、$\\text{O}-\\text{H}$ 键等共价键）的极性越强，即电子云越远离 $\\text{H}$，越容易电离出质子，详见[「酸碱性强弱比较」](/learn/acidity-basicity#induction)。
 
   羰基是强吸电子基团，许多反应依靠碱夺取羰基的 $α\\text{-H}$ 进行，详见[「羟醛缩合」](/learn/aldol-condensation) [「$\\text{Claisen}$ 缩合」](/learn/claisen-condensation)。
 

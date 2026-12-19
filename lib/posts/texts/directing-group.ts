@@ -116,7 +116,7 @@ export const DIRECTING_GROUP_TEXT = `我们在课内学习过苯酚与浓溴水�
 }
 :::
 
-苯酚中，<ce style="color: var(--chem-blue);">氧原子</ce>上带有两对孤对电子，其中一对可以向 $\\text{C}{-}\\text{O}$ 键离域。为了维持与氧相连的碳原子满足八隅体规则，苯环内的 $\\pi$ 电子转移到<ce style="color: var(--chem-rust);">邻位碳原子</ce>上，形成<ce style="color: var(--chem-rust);">邻位碳原子</ce>带有 $-1$ 形式电荷的共振结构，<ce style="color: var(--chem-rust);">邻位</ce>成为亲电取代位点。
+<span id="phenol">苯酚中，</span><ce style="color: var(--chem-blue);">氧原子</ce>上带有两对孤对电子，其中一对可以向 $\\text{C}{-}\\text{O}$ 键离域。为了维持与氧相连的碳原子满足八隅体规则，苯环内的 $\\pi$ 电子转移到<ce style="color: var(--chem-rust);">邻位碳原子</ce>上，形成<ce style="color: var(--chem-rust);">邻位碳原子</ce>带有 $-1$ 形式电荷的共振结构，<ce style="color: var(--chem-rust);">邻位</ce>成为亲电取代位点。
 
 这就是羟基的邻位定位机理。
 

@@ -90,7 +90,7 @@ export const HYPERCONJUGATION_TEXT = `
   }
   :::
 
-  与<ce style="color: var(--chem-rust);">正碳</ce>直接相连的甲基分别有两个和三个，可参与超共轭的<ce style="color: var(--chem-blue);">碳氢键</ce>分别有六根和九根。相比之下，乙基正离子仅有三根，甲基正离子则没有。由此可以解释[简单烷基碳正离子稳定性](/learn/carbanion-carbocation-stability)为三级 $>$ 二级 $>$ 一级 $>$ 甲基正离子。
+  与<ce style="color: var(--chem-rust);">正碳</ce>直接相连的甲基分别有两个和三个，可参与超共轭的<ce style="color: var(--chem-blue);">碳氢键</ce>分别有六根和九根。相比之下，乙基正离子仅有三根，甲基正离子则没有。由此可以解释[简单烷基碳正离子稳定性](/learn/carbanion-carbocation-stability#alkyl)为三级 $>$ 二级 $>$ 一级 $>$ 甲基正离子。
 
   将乙基正离子中空 $p$ 轨道换成含单电子的 $p$ 轨道，即得乙基自由基。此时仍存在 $σ$-$p$ 超共轭，故简单烷基自由基也具有类似的稳定性顺序。
 

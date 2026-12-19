@@ -87,7 +87,7 @@ export const SN1_SN2_E1_E2_TEXT = `
 
   碱夺取<ce style="color: var(--chem-amber);">$β\\text{-H}$</ce>，碳氢键的电子对形成<ce style="color: var(--chem-indigo);">碳碳双键的 $π$ 键</ce>，同时<ce style="color: var(--chem-green);">溴离子</ce>离去。速率同样与溴代烃、碱的浓度分别成正比。参与消去的碳氢键和碳溴键通常须反式共平面。
 
-  [「酸碱性强弱的比较」](/learn/acidity-basicity)中所讨论的碱性由质子转移的平衡常数衡量，亲核性则常由亲核试剂与同一底物反应的速率衡量。上述两反应中，$\\text{OH}^-$ 分别表现出亲核性和碱性。空间位阻较大的强碱难以进攻 $α$-碳原子，但仍可夺取 $β\\text{-H}$，故有利于消去。
+  [「酸碱性强弱的比较」](/learn/acidity-basicity#basicity)中所讨论的碱性由质子转移的平衡常数衡量，亲核性则常由亲核试剂与同一底物反应的速率衡量。上述两反应中，$\\text{OH}^-$ 分别表现出亲核性和碱性。空间位阻较大的强碱难以进攻 $α$-碳原子，但仍可夺取 $β\\text{-H}$，故有利于消去。
 
   **单分子亲核取代反应（$\\text{S}_\\text{N}1$）及单分子消去反应（$\\text{E}1$）**
 
@@ -225,7 +225,7 @@ export const SN1_SN2_E1_E2_TEXT = `
   }
   :::
 
-  两反应具有相同的决速步骤，故[有利于碳正离子生成的因素](/learn/carbanion-carbocation-stability)（如烷基取代数增多、溶剂极性增大）一般均能促进这两种反应。升高温度通常有利于消去。
+  两反应具有相同的决速步骤，故有利于碳正离子生成的因素（如[烷基取代数增多](/learn/carbanion-carbocation-stability#alkyl)、溶剂极性增大）一般均能促进这两种反应。升高温度通常有利于消去。
 
   ||| one B
   Q
