@@ -94,8 +94,12 @@ function preprocessQuiz(source: string): string {
 
 function preprocessVisualizer(source: string): string {
     return source.replace(/:::.*?\n(.*?):::/gs, (_, p1) => {
-        const molecule = JSON.stringify(JSON.parse(p1))
-        return `<Visualizer mol={${molecule}}></Visualizer>`
+        try {
+            const molecule = JSON.stringify(JSON.parse(p1))
+            return `<Visualizer mol={${molecule}}></Visualizer>`
+        } catch {
+            return '结构式无法显示'
+        }
     })
 }
 

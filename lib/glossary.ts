@@ -91,7 +91,9 @@ for (const m of matchables) stringToEntry.set(m.source, m.entry)
 /**
  * Wraps the first appearance of each glossary entry (term or any alias) with
  * `<glance data="…" />`. Subsequent occurrences of the same entry — whether
- * the canonical term or an alias — are left as plain text.
+ * the canonical term or an alias — are left as plain text. Pass a shared
+ * `seen` set to keep "first appearance" across several sources, e.g. the
+ * bubbles of one chat answer.
  *
  * MUST run before math/visualizer/quiz preprocessing: once `$…$` is converted
  * to `<InlineMath>` tags, a KaTeX-wrapped term (e.g. `$α\text{-H}$`) would no
@@ -101,10 +103,12 @@ for (const m of matchables) stringToEntry.set(m.source, m.entry)
  * at the start of a block line as an HTML block. See components/markdown/flavor.tsx
  * for the matching override registration.
  */
-export function preprocessGlossary(source: string): string {
+export function preprocessGlossary(
+    source: string,
+    seen: Set<GlossaryEntry> = new Set(),
+): string {
     if (!pattern) return source
     pattern.lastIndex = 0
-    const seen = new Set<GlossaryEntry>()
     return source.replace(pattern, match => {
         const entry = stringToEntry.get(match)
         if (!entry || seen.has(entry)) return match

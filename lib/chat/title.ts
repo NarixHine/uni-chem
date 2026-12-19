@@ -1,8 +1,9 @@
-import { convertToModelMessages, generateText, type UIMessage } from 'ai'
+import { convertToModelMessages, generateText } from 'ai'
 import { TITLE_MODEL } from './model'
+import type { TutorMessage } from './message'
 
 const TITLE_INSTRUCTIONS = `
-You generate a concise conversation title (max 6 words; max 11 Chinese characters) from a chemistry-student chat.
+You generate a concise conversation title (max 6 words; max 11 Chinese characters) from a chemistry student's opening message.
 Rules:
 - Reply with ONLY the title text. No quotes, no trailing punctuation, no explanation.
 - Use the same language as the user's message (Chinese if they wrote Chinese).
@@ -12,26 +13,23 @@ Rules:
 `.trim()
 
 /**
- * Generate a concise conversation title from the opening user message,
- * including image-only messages.
- * Returns `null` when there is no usable content or the model call fails so
- * callers can fall back to the truncated-prompt placeholder.
+ * Title a conversation from its opening user message (text and/or images).
+ * Returns `null` when the model call fails, so the draft title stays.
  */
-export async function generateConversationTitle(messages: UIMessage[]): Promise<string | null> {
+export async function generateConversationTitle(opening: TutorMessage): Promise<string | null> {
     try {
-        const modelMessages = await convertToModelMessages(messages as never)
-        const firstUser = modelMessages.find(m => m.role === 'user')
-        if (!firstUser) return null
-
+        const [message] = await convertToModelMessages([opening])
+        if (!message) return null
         const { text } = await generateText({
             model: TITLE_MODEL,
-            reasoning: 'medium',
+            reasoning: 'none',
             instructions: TITLE_INSTRUCTIONS,
-            messages: [{ role: 'user', content: firstUser.content }],
+            messages: [message],
         })
-        const cleaned = text.trim().replace(/^["'`]|["'`]$/g, '').trim()
-        return cleaned || null
-    } catch {
+        const title = text.trim().replace(/^["'`「]|["'`」]$/g, '').trim()
+        return title ? title.slice(0, 120) : null
+    } catch (error) {
+        console.error('Title generation failed:', error)
         return null
     }
 }

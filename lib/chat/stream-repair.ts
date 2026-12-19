@@ -1,36 +1,12 @@
 /**
- * Streaming-safe repair for flavored Markdown whose assistant output may
- * contain partially-streamed JSON.
+ * Structural repair for partially-streamed JSON.
  *
- * The flavored-Markdown `Visualizer` fence (`:::json\n{ … }\n:::`) is only
- * recognized once its closing `:::` arrives. Before that, the raw
- * `:::json\n{ …` tail renders as literal text and — worse — the in-progress
- * molecule never previews. To render the Visualizer *as it streams*, we:
- *
- *   1. detect a trailing unclosed `:::` fence (an opener with no closer),
- *   2. complete its inner JSON structurally (close strings, braces,
- *      brackets; trim dangling commas / colons),
- *   3. synthesize the missing closing `:::` so `preprocessVisualizer`
- *      matches and emits a live `<Visualizer mol={…}/>` for the partial
- *      molecule.
- *
- * The repair is best-effort: if the partial JSON cannot be made valid, the
- * unclosed fence is dropped from the preview entirely (no crash, no raw
- * `:::` text leaks through) and will reappear once the stream completes.
- *
- * Math (`$…$`, `$$…$$`) and Quiz (`||| … |||`) fences are left untouched:
- * their preprocessors only match *closed* constructs, so an unclosed one
- * is harmlessly held back as literal text until the closing delimiter
- * arrives.
+ * A diagram's ChemDoodle JSON arrives token by token. To draw the molecule as
+ * it grows, the incomplete JSON is closed off structurally: open strings,
+ * objects and arrays are terminated and dangling commas, colons and bare keys
+ * are trimmed. See `splitBlocks` in `./blocks`.
  */
 
-/** Pair of `:::` fence lines, opener or closer (matches `^:::` on a line). */
-const FENCE_LINE = /^:::.*$/gm
-
-/**
- * Structurally complete a partial JSON string so `JSON.parse` succeeds.
- * Returns the completed string, or `null` if it cannot be made valid.
- */
 /** Complete one candidate: append closers + clean dangling punctuation. */
 function complete(input: string): string {
     let inString = false
@@ -96,7 +72,7 @@ export function repairPartialJson(input: string): string | null {
     } catch {
         // Fall back to trimming trailing fragments (e.g. a half-written
         // number like `1.`) and re-completing each prefix.
-        for (let k = input.length - 1; k > 0; k--) {
+        for (let k = input.length - 1; k > 0 && k >= input.length - 16; k--) {
             const rebuilt = complete(input.slice(0, k))
             try {
                 JSON.parse(rebuilt)
@@ -107,28 +83,4 @@ export function repairPartialJson(input: string): string | null {
         }
         return null
     }
-}
-
-/**
- * Complete a streaming flavored-Markdown source so its trailing
- * `:::`-fenced Visualizer block can be parsed and rendered live.
- */
-export function repairStreamingMarkdown(source: string): string {
-    const matches = [...source.matchAll(FENCE_LINE)]
-    // Fences pair sequentially (opener, closer, opener, closer, …).
-    // An odd count means the final opener is still awaiting its closer.
-    if (matches.length % 2 === 0) return source
-
-    const last = matches[matches.length - 1]
-    const openerEnd = (last.index ?? 0) + last[0].length
-    const head = source.slice(0, openerEnd)
-    const inner = source.slice(openerEnd).replace(/^\n/, '')
-
-    const repaired = repairPartialJson(inner)
-    if (repaired === null) {
-        // Can't safely complete — drop the open fence from the preview.
-        return head.slice(0, last.index ?? 0)
-    }
-
-    return `${head}\n${repaired}\n:::`
 }

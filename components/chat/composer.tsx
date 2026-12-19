@@ -1,202 +1,192 @@
 'use client'
 
-import {
-    useEffect,
-    useRef,
-    useState,
-    type ClipboardEvent,
-    type FormEvent,
-    type KeyboardEvent,
-} from 'react'
-import { Input, TextArea, Button } from '@heroui/react'
-import { ArrowUpIcon, ImageIcon, StopIcon } from '@phosphor-icons/react/ssr'
-import { useChat } from './chat-provider'
-import { AttachmentTray, captureImagePaste, filesToParts } from './attachments'
+import { useCallback, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react'
+import { Button, TextArea, toast } from '@heroui/react'
+import { ArrowUpIcon, PlusIcon, StopIcon, XIcon } from '@phosphor-icons/react'
 import type { FileUIPart } from 'ai'
+import { MAX_IMAGE_BYTES } from '@/lib/chat/message'
+import { imagesToParts } from './images'
 
-export function Composer() {
-    const { sendMessage, stop, status } = useChat()
-    const [input, setInput] = useState('')
-    const [attachments, setAttachments] = useState<FileUIPart[]>([])
-    const fileInputRef = useRef<HTMLInputElement>(null)
-    const lineInputRef = useRef<HTMLInputElement>(null)
-    const textAreaRef = useRef<HTMLTextAreaElement>(null)
+export interface Draft {
+    text: string
+    files: FileUIPart[]
+}
 
-    const ready = status === 'ready'
-    const streaming = status === 'streaming' || status === 'submitted'
-    const expanded = input.includes('\n')
+export interface ComposerProps {
+    onSend: (draft: Draft) => void
+    /** An answer is streaming: sending waits, the send button stops it. */
+    busy?: boolean
+    onStop?: () => void
+}
 
-    const caret = useRef<number | null>(null)
-    const prevExpanded = useRef(expanded)
-    useEffect(() => {
-        if (prevExpanded.current === expanded) return
-        prevExpanded.current = expanded
-        const el = expanded ? textAreaRef.current : lineInputRef.current
-        el?.focus()
-        const position = caret.current ?? el?.value.length ?? 0
-        el?.setSelectionRange(position, position)
-        caret.current = null
-    }, [expanded])
+/**
+ * The message field: a Messages-style capsule that grows with its text and
+ * holds image attachments (picked, pasted or dropped) above the text.
+ *
+ * Enter sends and Shift+Enter breaks the line; on touch screens Enter always
+ * breaks the line and the send button sends, as on a phone keyboard. The
+ * field stays editable while an answer streams so the next question can be
+ * drafted.
+ */
+export function Composer({ onSend, busy = false, onStop }: ComposerProps) {
+    const [text, setText] = useState('')
+    const [files, setFiles] = useState<FileUIPart[]>([])
+    const fieldRef = useRef<HTMLTextAreaElement | null>(null)
+    const pickerRef = useRef<HTMLInputElement>(null)
 
-    function insertMultiline(field: HTMLInputElement, text: string) {
-        const start = field.selectionStart ?? field.value.length
-        const end = field.selectionEnd ?? start
-        const inserted = text.replaceAll('\r\n', '\n')
-        caret.current = start + inserted.length
-        setInput(field.value.slice(0, start) + inserted + field.value.slice(end))
-    }
+    const [processing, setProcessing] = useState(false)
+    const canSend = !processing && !busy && (text.trim().length > 0 || files.length > 0)
 
-    const submit = () => {
-        if (!ready) return
-        const text = input.trim()
-        if (!text && attachments.length === 0) return
-        if (text && attachments.length > 0) sendMessage({ text, files: attachments })
-        else if (text) sendMessage({ text })
-        else sendMessage({ files: attachments })
-        setInput('')
-        setAttachments([])
-        if (fileInputRef.current) fileInputRef.current.value = ''
-    }
+    // Focus on arrival where a hardware keyboard is likely; never pop the
+    // on-screen keyboard uninvited.
+    const attachField = useCallback((el: HTMLTextAreaElement | null) => {
+        fieldRef.current = el
+        if (el && window.matchMedia('(pointer: fine)').matches) el.focus()
+    }, [])
 
-    const onSubmit = (e: FormEvent) => {
-        e.preventDefault()
-        submit()
-    }
-
-    const onTextAreaKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-        if (e.nativeEvent.isComposing || e.keyCode === 229) return
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault()
-            submit()
-        }
-    }
-
-    const onInputKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.nativeEvent.isComposing || e.keyCode === 229) return
-        if (e.key === 'Enter' && e.shiftKey) {
-            e.preventDefault()
-            insertMultiline(e.currentTarget, '\n')
+    const addFiles = async (list: Iterable<File>) => {
+        if (processing) return
+        const all = Array.from(list)
+        if (all.length + files.length > 4) {
+            toast.warning('一次最多添加 4 张图片')
             return
         }
-        if (e.key === 'Enter') {
-            e.preventDefault()
-            submit()
+        setProcessing(true)
+        try {
+            const parts = await imagesToParts(all)
+            if (parts.length < all.length) toast.warning('部分图片无法读取')
+            const next = [...files, ...parts]
+            if (next.reduce((size, file) => size + file.url.length, 0) > MAX_IMAGE_BYTES) {
+                toast.warning('图片太大，请裁剪后再试')
+                return
+            }
+            setFiles(next)
+        } finally {
+            setProcessing(false)
         }
     }
 
-    const onPickFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (!e.target.files) return
-        const parts = await filesToParts(e.target.files)
-        setAttachments(prev => [...prev, ...parts])
-        if (fileInputRef.current) fileInputRef.current.value = ''
+    const send = () => {
+        if (!canSend) return
+        onSend({ text: text.trim(), files })
+        setText('')
+        setFiles([])
+        if (fieldRef.current) fieldRef.current.style.height = ''
     }
 
-    const removeAttachment = (index: number) =>
-        setAttachments(prev => prev.filter((_, i) => i !== index))
-
-    const onTextAreaPaste = (e: ClipboardEvent<HTMLTextAreaElement>) => {
-        captureImagePaste(e, parts => setAttachments(prev => [...prev, ...parts]))
+    const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+        if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return
+        if (window.matchMedia('(pointer: coarse)').matches) return
+        e.preventDefault()
+        send()
     }
 
-    const onInputPaste = (e: ClipboardEvent<HTMLInputElement>) => {
-        if (captureImagePaste(e, parts => setAttachments(prev => [...prev, ...parts]))) return
-        const text = e.clipboardData.getData('text')
-        if (text.includes('\n')) {
-            e.preventDefault()
-            insertMultiline(e.currentTarget, text)
-        }
+    const onPaste = (e: ClipboardEvent<HTMLTextAreaElement>) => {
+        if (e.clipboardData.files.length === 0) return
+        e.preventDefault()
+        void addFiles(e.clipboardData.files)
     }
 
-    const attachButton = (
-        <Button
-            type='button'
-            isIconOnly
-            isDisabled={!ready}
-            variant='ghost'
-            aria-label='添加图片'
-            size='lg'
-            onPress={() => fileInputRef.current?.click()}
-            className='size-9 rounded-full'
-        >
-            <ImageIcon className='size-5' />
-        </Button>
-    )
-
-    const submitButton = streaming ? (
-        <Button
-            type='button'
-            isIconOnly
-            variant='secondary'
-            aria-label='停止回答'
-            onPress={() => stop()}
-            size='lg'
-            className='size-9 rounded-full'
-        >
-            <StopIcon className='size-4' weight='fill' />
-        </Button>
-    ) : (
-        <Button
-            type='submit'
-            isIconOnly
-            isDisabled={!ready || (input.trim().length === 0 && attachments.length === 0)}
-            size='lg'
-            variant='primary'
-            aria-label='发送问题'
-            className='size-9 rounded-full'
-        >
-            <ArrowUpIcon className='size-4' weight='bold' />
-        </Button>
-    )
+    const onDrop = (e: DragEvent<HTMLFormElement>) => {
+        if (e.dataTransfer.files.length === 0) return
+        e.preventDefault()
+        void addFiles(e.dataTransfer.files)
+    }
 
     return (
-        <form onSubmit={onSubmit} className='pointer-events-auto mx-auto w-full max-w-2xl px-1'>
-            <AttachmentTray parts={attachments} onRemove={removeAttachment} />
-            {expanded ? (
-                <div className='flex flex-col rounded-3xl border border-border bg-surface shadow-none'>
-                    <TextArea
-                        ref={textAreaRef}
-                        aria-label='问题'
-                        value={input}
-                        onChange={e => setInput(e.target.value)}
-                        onKeyDown={onTextAreaKeyDown}
-                        onPaste={onTextAreaPaste}
-                        placeholder='什么是 Claisen 缩合？'
-                        disabled={!ready}
-                        rows={2}
-                        className='flex-1 resize-none border-0 bg-transparent px-5 pt-3.5 text-base shadow-none focus-visible:ring-0 focus-visible:outline-none disabled:opacity-60'
-                    />
-                    <div className='flex items-center justify-end px-3 pb-3 pt-1 gap-2'>
-                        {attachButton}
-                        {submitButton}
-                    </div>
-                </div>
-            ) : (
-                <div className='flex items-center gap-2 rounded-full border border-border bg-surface shadow-none py-1.5 pl-5 pr-2'>
-                    <Input
-                        ref={lineInputRef}
-                        aria-label='问题'
-                        value={input}
-                        onChange={e => setInput(e.target.value)}
-                        onKeyDown={onInputKeyDown}
-                        onPaste={onInputPaste}
-                        placeholder='什么是 Claisen 缩合？'
-                        disabled={!ready}
-                        className='h-9 min-w-0 flex-1 border-0 bg-transparent px-0 py-0 leading-9 text-base shadow-none focus-visible:ring-0 focus-visible:outline-none disabled:opacity-60'
-                    />
-                    <div className='flex items-center gap-2'>
-                        {attachButton}
-                        {submitButton}
-                    </div>
-                </div>
-            )}
+        <form
+            onSubmit={e => {
+                e.preventDefault()
+                send()
+            }}
+            onDragOver={e => e.dataTransfer.types.includes('Files') && e.preventDefault()}
+            onDrop={onDrop}
+            className='flex items-end gap-2'
+        >
+            <Button
+                isIconOnly
+                variant='secondary'
+                aria-label='添加图片'
+                isPending={processing}
+                onPress={() => pickerRef.current?.click()}
+                className='size-11 shrink-0 rounded-full'
+            >
+                <PlusIcon className='size-4.5' weight='bold' />
+            </Button>
             <input
-                ref={fileInputRef}
+                ref={pickerRef}
                 type='file'
                 accept='image/*'
                 multiple
-                onChange={onPickFiles}
-                className='hidden'
+                hidden
+                onChange={e => {
+                    if (e.target.files) void addFiles(e.target.files)
+                    e.target.value = ''
+                }}
             />
+
+            <div className='flex min-w-0 flex-1 flex-col rounded-[23px] border border-border bg-surface transition-colors focus-within:border-foreground/35'>
+                {files.length > 0 && (
+                    <div className='flex gap-2 overflow-x-auto px-2 pt-2'>
+                        {files.map((file, i) => (
+                            <div key={i} className='relative size-16 shrink-0'>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={file.url}
+                                    alt={file.filename ?? ''}
+                                    className='size-full rounded-xl object-cover'
+                                />
+                                <button
+                                    type='button'
+                                    aria-label='移除图片'
+                                    disabled={processing}
+                                    onClick={() => setFiles(prev => prev.filter((_, j) => j !== i))}
+                                    className='absolute top-1 right-1 flex size-6 items-center justify-center rounded-full bg-foreground/70 text-background'
+                                >
+                                    <XIcon className='size-3' weight='bold' />
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                )}
+                <div className='flex items-end'>
+                    <TextArea
+                        ref={attachField}
+                        aria-label='问题'
+                        rows={1}
+                        value={text}
+                        placeholder='写下问题，或粘贴题目截图'
+                        onChange={e => {
+                            setText(e.target.value)
+                            e.target.style.height = 'auto'
+                            e.target.style.height = `${e.target.scrollHeight}px`
+                        }}
+                        onKeyDown={onKeyDown}
+                        onPaste={onPaste}
+                        className='max-h-48 min-h-11 min-w-0 flex-1 resize-none rounded-none border-0 bg-transparent py-2.75 pr-1 pl-4 text-base leading-5.5 shadow-none outline-none focus-visible:ring-0'
+                    />
+                    {busy ? (
+                        <Button
+                            isIconOnly
+                            aria-label='停止'
+                            onPress={onStop}
+                            className='m-1.5 size-8 shrink-0 rounded-full'
+                        >
+                            <StopIcon className='size-3' weight='fill' />
+                        </Button>
+                    ) : (
+                        <Button
+                            type='submit'
+                            isIconOnly
+                            aria-label='发送'
+                            isDisabled={!canSend}
+                            className='m-1.5 size-8 shrink-0 rounded-full'
+                        >
+                            <ArrowUpIcon className='size-4' weight='bold' />
+                        </Button>
+                    )}
+                </div>
+            </div>
         </form>
     )
 }

@@ -13,12 +13,15 @@ export type MarkdownProps = {
      * glossary overlays (e.g. already-extracted definitions).
      */
     glossary?: boolean
+    /** Typographic scale: `lg` for articles (default), `base` for chat bubbles. */
+    size?: 'base' | 'lg'
 } & HTMLAttributes<HTMLDivElement>
 
 export function Markdown({
     children: content,
     className,
     glossary = true,
+    size = 'lg',
     ...props
 }: MarkdownProps) {
     let result = glossary ? preprocessGlossary(content) : content
@@ -27,7 +30,8 @@ export function Markdown({
     return (
         <div
             className={cn(
-                'prose dark:prose-invert prose-lg',
+                'prose dark:prose-invert',
+                size === 'lg' ? 'prose-lg' : 'prose-base',
                 'prose-blockquote:prose-p:before:content-none prose-blockquote:prose-p:after:content-none prose-blockquote:not-italic',
                 className,
             )}

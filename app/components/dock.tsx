@@ -15,7 +15,7 @@ const DOCK_ITEMS = [
 export function NavDock() {
     const router = useRouter()
     return (
-        <div className='pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center pb-6'>
+        <div className='pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center pb-[max(1.5rem,env(safe-area-inset-bottom))] rail:in-[body:has([data-tutor])]:right-auto rail:in-[body:has([data-tutor])]:w-68'>
             <div className='pointer-events-auto'>
                 <Dock direction='middle'>
                     {DOCK_ITEMS.map(item => (
