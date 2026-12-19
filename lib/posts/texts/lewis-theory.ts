@@ -1,4 +1,4 @@
-export const LEWIS_THEORY = `
+export const LEWIS_THEORY = String.raw`
   传统酸碱观中，阿伦尼乌斯理论定义在水溶液中电离出 $\text{H}^+$ 的为酸，电离出 $\text{OH}^-$ 的为碱。例如 $\text{H}_2\text{CO}_3$ 溶于水表现为酸，$\text{HCO}_3^{-}$ 也为酸，$\text{CO}_3^{2-}$ 既非酸又非碱：
 
   $$\text{H}_2\text{CO}_3 \rightleftharpoons \text{H}^+ + \text{HCO}_3^-$$
@@ -114,7 +114,7 @@ export const LEWIS_THEORY = `
 
   路易斯酸碱观统一了有机反应。有机化学中的亲电试剂可视作路易斯酸，亲核试剂可视作路易斯碱。
 
-  $\\text{CH}_3\\text{Cl}$ 在 $\\text{NaOH}$ 水溶液的取代反应中，作为路易斯碱的 <ce style="color:var(--chem-amber)">$\text{O}$ 原子</ce> 提供电子对进攻作为路易斯酸中心的 <ce style="color:var(--chem-green)">$\text{C}$ 原子</ce>，促使 <ce style="color:var(--chem-indigo)">$\text{Cl}$ 原子</ce>离去。
+  $\text{CH}_3\text{Cl}$ 在 $\text{NaOH}$ 水溶液的取代反应中，作为路易斯碱的 <ce style="color:var(--chem-amber)">$\text{O}$ 原子</ce> 提供电子对进攻作为路易斯酸中心的 <ce style="color:var(--chem-green)">$\text{C}$ 原子</ce>，促使 <ce style="color:var(--chem-indigo)">$\text{Cl}$ 原子</ce>离去。
 
   :::
   {
@@ -168,11 +168,11 @@ export const LEWIS_THEORY = `
   }
   :::
 
-  在路易斯酸碱理论中，过渡金属离子是典型的酸。过渡金属离子 $\text{Cu}^{2+}$ 拥有空 $d$ 轨道，作为路易斯酸；水分子 $\text{H}_2\text{O}$ 的氧原子拥有孤对电子，作为路易斯碱。在水溶液中，二者结合，铜的存在形式为四水合铜离子：
+  在路易斯酸碱理论中，过渡金属离子是典型的酸。过渡金属离子 $\text{Cu}^{2+}$ 可接受配体提供的孤对电子，作为路易斯酸；水分子 $\text{H}_2\text{O}$ 的氧原子拥有孤对电子，作为路易斯碱。在水溶液中，二者结合，为简便起见，只画出与铜离子结合较紧的四个水分子：
 
   $$\text{Cu}^{2+} + 4\text{H}_2\text{O} \rightarrow [\text{Cu}(\text{H}_2\text{O})_4]^{2+}$$
 
-  无机化学中，许多反应都可以视为“酸碱中和”，只是生成的不是“盐和水”，而仍是路易斯酸碱。向溶液中加入氨水时，配位能力更强的路易斯碱 $\text{NH}_3$ 会进攻路易斯酸 $\text{Cu}^{2+}$，将配位能力较弱的路易斯碱 $\text{H}_2\text{O}$ 替换出，生成更稳定（失去接受孤电子对能力，即酸性更弱）的深蓝色铜氨络离子：
+  加入过量氨水，氨分子可以取代这四个水分子，形成深蓝色的铜氨配离子。
 
   $$[\text{Cu}(\text{H}_2\text{O})_4]^{2+} + 4\text{NH}_3 \rightarrow [\text{Cu}(\text{NH}_3)_4]^{2+} + 4\text{H}_2\text{O}$$
 
@@ -186,13 +186,13 @@ export const LEWIS_THEORY = `
 
   该模型可以解释卤化银的溶解度趋势。从 $\text{AgF}$ 到 $\text{AgI}$，溶解度顺序为：
 
-  $$S(\text{AgF}) \\gg S(\text{AgCl}) > S(\text{AgBr}) > S(\text{AgI})$$
+  $$S(\text{AgF}) \gg S(\text{AgCl}) > S(\text{AgBr}) > S(\text{AgI})$$
 
   这是因为 $\text{Ag}^+$（软酸）与 $\text{F}^-$（硬碱）不匹配，结合较弱，$\text{AgF}$ 极易溶；而它与 $\text{I}^-$（软碱）满足“软亲软”，形成的 $\text{AgI}$ 共价性极强，极难溶，从而发生置换：
 
   $$\text{AgF} + \text{I}^- \rightarrow \text{AgI} + \text{F}^-$$
 
-  在地球化学中，硬酸如 $\text{Mg}^{2+}$、$\text{Ca}^{2+}$ 只与硬碱 $\text{O}^{2-}$、$\text{CO}_3^{2-}$ 结合成矿（如 $\text{CaCO}_3$）；而软酸如 $\text{Cu}^+$、$\text{Hg}^{2+}$ 则大多与软碱 $\text{S}^{2-}$ 结合成矿（如 $\text{Cu}_2\text{S}$、$\text{HgS}$）。
+  在地球化学中，硬酸如 $\text{Mg}^{2+}$、$\text{Ca}^{2+}$ 倾向于与硬碱 $\text{O}^{2-}$、$\text{CO}_3^{2-}$ 结合成矿（如 $\text{CaCO}_3$）；而软酸如 $\text{Cu}^+$、$\text{Hg}^{2+}$ 则大多与软碱 $\text{S}^{2-}$ 结合成矿（如 $\text{Cu}_2\text{S}$、$\text{HgS}$）。
 
 
   ||| some AB
@@ -200,7 +200,7 @@ export const LEWIS_THEORY = `
   以下不属于 Lewis 碱的有：
 
   Sol
-  **A项（$\text{H}_2$）符合题意**：氢分子中仅含一个共价 $\\sigma$ 键，没有可以捐献的孤对电子或易极化的 $\\pi$ 电子对，常规条件下不属于 Lewis 碱。
+  **A项（$\text{H}_2$）符合题意**：氢分子中仅含一个共价 $\sigma$ 键，没有可以捐献的孤对电子或易极化的 $\pi$ 电子对，常规条件下不属于 Lewis 碱。
 
   **B项（$\text{Ca}^{2+}$）符合题意**：金属阳离子 $\text{Ca}^{2+}$ 拥有空轨道，能够接受电子对，属于典型的 Lewis 酸。
 

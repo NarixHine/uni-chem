@@ -156,7 +156,7 @@ export const ALDOL_CONDENSATION_TEXT = `
   }
   :::
   
-  烷氧负离子的<ce style="color:var(--chem-crimson);">氧阴离子</ce>从 $\\text{H}_2\\text{O}$ 分子中夺取一个<ce style="color:var(--chem-indigo);">质子</ce>，生成加成产物 $\beta$-羟基醛，同时使催化剂 $\\text{OH}^-$ 再生。
+  烷氧负离子的<ce style="color:var(--chem-crimson);">氧阴离子</ce>从 $\\text{H}_2\\text{O}$ 分子中夺取一个<ce style="color:var(--chem-indigo);">质子</ce>，生成加成产物 $\\beta$-羟基醛，同时使催化剂 $\\text{OH}^-$ 再生。
   
   :::
   {
