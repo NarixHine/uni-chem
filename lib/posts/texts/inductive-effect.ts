@@ -56,4 +56,41 @@ export const INDUCTIVE_EFFECT_TEXT = `
   酸性键（$\\text{C}-\\text{H}$ 键、$\\text{O}-\\text{H}$ 键等共价键）的极性越强，即电子云越远离 $\\text{H}$，越容易电离出质子，详见[「酸碱性强弱比较」](/learn/acidity-basicity)。
 
   羰基是强吸电子基团，许多反应依靠碱夺取羰基的 $α\\text{-H}$ 进行，详见[「羟醛缩合」](/learn/aldol-condensation) [「$\\text{Claisen}$ 缩合」](/learn/claisen-condensation)。
+
+  ||| one C
+  Q
+  下列物质中酸性最强的是：
+  Sol
+  氯原子具有吸电子诱导效应，使羧酸根离子稳定。氯原子数相同时，距羧基越近，作用越强。
+  A
+  $\\text{CH}_3\\text{CH}_2\\text{COOH}$
+  B
+  $\\text{ClCH}_2\\text{CH}_2\\text{COOH}$
+  C
+  $\\text{CH}_3\\text{CHClCOOH}$
+  |||
+
+  ||| one A
+  Q
+  下列三种卤代乙酸的电离常数最大的是：
+  Sol
+  卤原子与羧基的距离相同，电负性为 $\\text{F}>\\text{Cl}>\\text{Br}$，故氟乙酸的吸电子诱导效应最显著。
+  A
+  $\\text{FCH}_2\\text{COOH}$
+  B
+  $\\text{ClCH}_2\\text{COOH}$
+  C
+  $\\text{BrCH}_2\\text{COOH}$
+  |||
+
+  ||| one B
+  Q
+  分别向下列两种醛中加入少量 $\\text{CN}^-$，仅考虑诱导效应，羰基碳较易受到亲核进攻的是：
+  Sol
+  三氟甲基的吸电子诱导效应使羰基碳的电子云密度降低，有利于 $\\text{CN}^-$ 进攻。
+  A
+  $\\text{CH}_3\\text{CHO}$
+  B
+  $\\text{CF}_3\\text{CHO}$
+  |||
   `

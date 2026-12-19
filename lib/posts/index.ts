@@ -70,7 +70,7 @@ const POSTS_LEVEL_EXAM: Post[] = [
         slug: 'aldol-condensation',
         title: '羟醛缩合',
         excerpt:
-            '由于羰基的吸电子效应，$α\\text{-H}$ 的酸性显著增强，碱夺取它后形成的烯醇负离子能与另一分子醛或酮加成。',
+            '由于羰基的吸电子效应，$α\\text{-H}$ 的酸性显著增强，从而易与作为路易斯碱的醇反应。',
         text: ALDOL_CONDENSATION_TEXT,
     },
     {
