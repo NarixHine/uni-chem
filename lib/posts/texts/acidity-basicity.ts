@@ -36,13 +36,17 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  按[勃朗斯特酸碱理论](/learn/lewis-theory)，乙酸给出<ce style="color: var(--chem-amber);">质子</ce>，生成其**共轭碱**乙酸根离子。反之，乙酸为乙酸根离子的**共轭酸**。
+  按[勃朗斯特酸碱理论](/learn/lewis-theory)，$\\mathrm{CH_3COOH}$ 给出<ce style="color: var(--chem-amber);">$\\mathrm H^+$</ce>，即得其**共轭碱** $\\mathrm{CH_3COO^-}$。反之，$\\mathrm{CH_3COOH}$ 为 $\\mathrm{CH_3COO^-}$ 的**共轭酸**。
 
-  $$\\text{CH}_3\\text{COOH}+\\text{H}_2\\text{O}\\rightleftharpoons\\text{CH}_3\\text{COO}^-+\\text{H}_3\\text{O}^+$$
+  $$\\mathrm{CH_3COOH\\rightleftharpoons CH_3COO^-+H^+}$$
 
-  一定温度下，水溶液中共轭酸碱对满足 $K_\\text{a}K_\\text{b}=K_\\text{w}$。故**酸性越强，其共轭碱的碱性越弱**。
+  一定温度下，水溶液中
 
-  若一种作用对共轭碱的稳定比对原酸更显著，便有利于酸的电离。乙醇、苯酚和乙酸的共轭碱依次为：
+  $$K_\\mathrm a(\\mathrm{HA})K_\\mathrm b(\\mathrm{A^-})=K_\\mathrm w$$
+
+  故**酸性越强，其共轭碱的碱性越弱**。
+
+  若某一因素对共轭碱的稳定作用大于对原酸的稳定作用，电离便更容易。以下依次为乙醇、苯酚及乙酸的共轭碱。以 $\\mathrm{Et}$、$\\mathrm{Ph}$、$\\mathrm{Me}$ 分别表示乙基、苯基和甲基。
 
   :::
   {
@@ -95,7 +99,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  乙氧负离子的负电荷集中在<ce style="color: var(--chem-blue);">氧原子</ce>上。苯氧负离子中，氧原子的孤对电子与苯环共轭，负电荷可分散至<ce style="color: var(--chem-rust);">邻位</ce>和对位。
+  $\\mathrm{C_2H_5O^-}$ 的负电荷集中在<ce style="color: var(--chem-blue);">氧原子</ce>上。$\\mathrm{C_6H_5O^-}$ 中氧的孤对电子与苯环共轭，负电荷可分散至<ce style="color: var(--chem-rust);">邻位</ce>和对位。
 
   :::
   {
@@ -149,7 +153,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  乙酸根离子中，负电荷由两个氧原子等价分担。
+  $\\mathrm{CH_3COO^-}$ 则有两种等价的极限结构：
 
   :::
   {
@@ -187,9 +191,9 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  苯氧负离子虽可画出更多极限结构，但负电荷位于碳原子上的各式贡献较小。乙酸根离子的两式贡献相等，负电荷分散得更充分，故[两根碳氧键等长](/learn/bond-order)。
+  $\\mathrm{C_6H_5O^-}$ 的[极限结构](/learn/resonance)虽多，负电荷位于碳上的各式贡献较小。$\\mathrm{CH_3COO^-}$ 的负电荷由两个氧等分，[两根碳氧键等长](/learn/bond-order)。故
 
-  故酸性为乙酸 $>$ 苯酚 $>$ 乙醇，碱性为乙氧负离子 $>$ 苯氧负离子 $>$ 乙酸根离子。
+  $$\\small \\begin{aligned}\\text{酸性}\\quad &\\mathrm{EtOH\\lt PhOH\\lt MeCOOH}\\\\ \\text{碱性}\\quad &\\mathrm{EtO^-\\gt PhO^-\\gt MeCOO^-}\\end{aligned}$$
 
   **诱导效应与共轭效应**
 
@@ -251,9 +255,9 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  <ce style="color: var(--chem-green);">氯原子</ce>通过[诱导效应](/learn/inductive-effect)吸引电子，使羧酸根稳定。该作用随距离增大而减弱，故酸性为 $2$-氯丙酸 $>$ $3$-氯丙酸 $>$ 丙酸。
+  <ce style="color: var(--chem-green);">$\\mathrm{Cl}$</ce> 的[吸电子诱导效应](/learn/inductive-effect)使羧酸根稳定，且随距离增大而减弱。故相应羧酸的 $K_\\mathrm a$ 由左至右依次减小。
 
-  间硝基苯酚与对硝基苯酚的共轭碱如下。后者硝基距酚羟基较远，酸性却较强。
+  间、对硝基苯酚的共轭碱如下。对位的 $\\mathrm{{-}NO_2}$ 距离较远，对硝基苯酚的酸性却较强。
 
   :::
   {
@@ -314,7 +318,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  [「苯环取代基定位效应」](/learn/directing-group)中，羟基氧原子的孤对电子使苯环邻、对位电子云密度增大。苯酚电离后，<ce style="color: var(--chem-blue);">氧负离子</ce>的给电子作用更强。
+  由[苯环取代基定位效应](/learn/directing-group)可知，$\\mathrm{{-}OH}$ 使邻、对位电子云密度增大。电离成<ce style="color: var(--chem-blue);">$\\mathrm{{-}O^-}$</ce> 后，给电子作用更强。
 
   :::
   {
@@ -407,13 +411,11 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  第二式中，<ce style="color: var(--chem-rust);">对位碳原子</ce>的孤对电子可进一步向<ce style="color: var(--chem-green);">硝基</ce>离域。间位碳原子上无相应的孤对电子。
-
-  硝基位于间位时，主要通过诱导效应吸引电子。故酸性为对硝基苯酚 $>$ 间硝基苯酚 $>$ 苯酚。
+  与[对氰基苄基负离子](/learn/carbanion-carbocation-stability)类似，第二式中<ce style="color: var(--chem-rust);">对位碳原子</ce>的孤对电子可进一步向<ce style="color: var(--chem-green);">硝基</ce>离域。间位则无相应的极限结构。故苯酚及其两种硝基取代物的 $K_\\mathrm a$ 满足 $K_\\mathrm a(p)\\gt K_\\mathrm a(m)\\gt K_\\mathrm a(\\mathrm{PhOH})$。
 
   **碳氢键的酸性**
 
-  [「羟醛缩合」](/learn/aldol-condensation)中，乙醛失去 $α\\text{-H}$ 后，负电荷可由[碳、氧两原子分担](/learn/carbanion-carbocation-stability)。$2,4$-戊二酮中，<ce style="color: var(--chem-amber);">甲基</ce>和<ce style="color: var(--chem-blue);">亚甲基</ce>上的氢均为 $α\\text{-H}$。
+  [「羟醛缩合」](/learn/aldol-condensation)中，$\\mathrm{CH_3CHO}$ 失去 $α\\text{-H}$，负电荷可由[碳、氧两原子分担](/learn/carbanion-carbocation-stability)。$2,4$-戊二酮有两种 $α\\text{-H}$。
 
   :::
   {
@@ -441,7 +443,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  若<ce style="color: var(--chem-amber);">甲基</ce>失去质子，两个羰基之间仍隔着一个 $sp^3$ 杂化的碳原子，负电荷只能分散至一个羰基氧上。
+  <ce style="color: var(--chem-amber);">$\\mathrm{{-}CH_3}$</ce> 失去 $\\mathrm H^+$，因中间的 $\\mathrm{{-}CH_2{-}}$ 使[共轭中断](/learn/conjugation)，负电荷只能分散至一个羰基氧上。
 
   :::
   {
@@ -491,7 +493,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  若<ce style="color: var(--chem-blue);">亚甲基</ce>失去质子，五个相邻的 $p$ 轨道连续重叠，负电荷可分散至<ce style="color: var(--chem-rust);">两个羰基氧</ce>上。
+  <ce style="color: var(--chem-blue);">$\\mathrm{{-}CH_2{-}}$</ce> 失去 $\\mathrm H^+$，五个 $p$ 轨道连续重叠，负电荷可分散至<ce style="color: var(--chem-rust);">两个羰基氧</ce>上。
 
   :::
   {
@@ -561,7 +563,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  故亚甲基上的氢酸性较强。[「Claisen 缩合」](/learn/claisen-condensation)中，乙醇钠夺取乙酰乙酸乙酯两个羰基之间的质子，原因与此相同。
+  故亚甲基上的氢酸性较强。[「Claisen 缩合」](/learn/claisen-condensation)中 $\\mathrm{CH_3COCH_2COOC_2H_5}$ 易失去两个羰基之间的氢，原因相同。
 
   乙炔、乙烯、乙烷各失去一个质子后，负电荷均集中在碳原子上。
 
@@ -599,9 +601,13 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  <ce style="color: var(--chem-blue);">负碳</ce>的孤对电子分别占据 $sp$、$sp^2$、$sp^3$ 杂化轨道，$s$ 成分依次为 $1/2$、$1/3$、$1/4$。$s$ 成分越多，电子平均离核越近，故酸性为乙炔 $>$ 乙烯 $>$ 乙烷。
+  <ce style="color: var(--chem-blue);">负碳</ce>的孤对电子所占杂化轨道的 $s$ 成分越多，电子平均离核越近，负离子越稳定。故酸性为
 
-  乙炔虽比乙烯易失去质子，酸性仍弱于水，故不能用 $\\text{NaOH}$ 水溶液制取乙炔钠。
+  $$\\small \\underset{sp\\ (50\\%)}{\\mathrm{HC{\\equiv}CH}}\\gt\\underset{sp^2\\ (33\\%)}{\\mathrm{H_2C{=}CH_2}}\\gt\\underset{sp^3\\ (25\\%)}{\\mathrm{CH_3CH_3}}$$
+
+  但乙炔的酸性仍弱于水，故不能用 $\\mathrm{NaOH}$ 水溶液制取乙炔钠。相反，
+
+  $$\\small \\mathrm{HC{\\equiv}C^-+H_2O\\to HC{\\equiv}CH+OH^-}$$
 
   **质子转移的方向**
 
@@ -657,29 +663,37 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  苯酚与碳酸钠溶液反应时，$\\text{CO}_3^{2-}$ 接受质子，生成 $\\text{HCO}_3^-$。
+  苯酚与 $\\mathrm{Na_2CO_3}$ 溶液混合时，
 
-  $$\\text{C}_6\\text{H}_5\\text{OH}+\\text{CO}_3^{2-}\\rightleftharpoons\\text{C}_6\\text{H}_5\\text{O}^-+\\text{HCO}_3^-$$
+  $$\\mathrm{PhOH+CO_3^{2-}\\rightleftharpoons PhO^-+HCO_3^-}$$
 
-  将苯酚与 $\\text{HCO}_3^-$ 的电离常数相除，约去 $[\\text{H}^+]$，即得上述反应的平衡常数。
+  将两酸的电离常数相除，约去 $[\\mathrm H^+]$，得
 
-  $$K=\\frac{[\\text{C}_6\\text{H}_5\\text{O}^-][\\text{HCO}_3^-]}{[\\text{C}_6\\text{H}_5\\text{OH}][\\text{CO}_3^{2-}]}=\\frac{K_\\text{a}(\\text{C}_6\\text{H}_5\\text{OH})}{K_{\\text{a}2}(\\text{H}_2\\text{CO}_3)}$$
+  $$\\small K=\\frac{[\\mathrm{PhO^-}][\\mathrm{HCO_3^-}]}{[\\mathrm{PhOH}][\\mathrm{CO_3^{2-}}]}=\\frac{K_\\mathrm a(\\mathrm{PhOH})}{K_{\\mathrm a2}(\\mathrm{H_2CO_3})}$$
 
   一般地，$\\text{HA}+\\text{B}^-\\rightleftharpoons\\text{A}^-+\\text{HB}$，令 $\\text{p}K_\\text{a}=-\\lg K_\\text{a}$，则
 
   $$K=\\frac{K_\\text{a}(\\text{HA})}{K_\\text{a}(\\text{HB})}=10^{\\text{p}K_\\text{a}(\\text{HB})-\\text{p}K_\\text{a}(\\text{HA})}$$
 
-  $\\text{p}K_\\text{a}$ 越小，酸性越强。室温下，苯酚、$\\text{HCO}_3^-$ 的 $\\text{p}K_\\text{a}$ 分别约为 $10.0$、$10.3$，故 $K\\approx 10^{10.3-10.0}\\approx 2$。两者等物质的量混合时，反应并不完全。
+  $\\mathrm pK_\\mathrm a$ 越小，酸性越强。室温下，$\\mathrm{PhOH}$ 与 $\\mathrm{HCO_3^-}$ 的 $\\mathrm pK_\\mathrm a$ 分别约为 $10.0$ 和 $10.3$。
 
-  若改用碳酸氢钠，$\\text{HCO}_3^-$ 接受质子，生成碳酸。此时须用碳酸的第一级电离常数。将溶解的 $\\text{CO}_2$ 与 $\\text{H}_2\\text{CO}_3$ 合并计算，$\\text{p}K_{\\text{a}1}\\approx6.35$。
+  $$K\\approx10^{10.3-10.0}\\approx2$$
 
-  $$\\begin{aligned}\\text{苯酚}\\quad K&\\approx10^{6.35-10.0}\\approx2\\times10^{-4}\\\\ \\text{乙酸}\\quad K&\\approx10^{6.35-4.76}\\approx39\\end{aligned}$$
+  故等物质的量混合时反应并不完全。
 
-  故乙酸与碳酸氢钠反应放出 $\\text{CO}_2$，苯酚、乙醇均无明显现象。
+  若改用 $\\mathrm{NaHCO_3}$，$\\mathrm{HCO_3^-}$ 的共轭酸为 $\\mathrm{H_2CO_3}$。将溶解的 $\\mathrm{CO_2}$ 与 $\\mathrm{H_2CO_3}$ 合并计算，$\\mathrm pK_{\\mathrm a1}\\approx6.35$。
+
+  $$\\footnotesize \\begin{aligned}\\mathrm{PhOH}\\quad K&\\approx10^{6.35-10.0}\\approx2\\times10^{-4}\\\\ \\mathrm{MeCOOH}\\quad K&\\approx10^{6.35-4.76}\\approx39\\end{aligned}$$
+
+  故乙酸能使 $\\mathrm{NaHCO_3}$ 溶液放出 $\\mathrm{CO_2}$，苯酚、乙醇均无明显现象。
 
   **氮原子的碱性**
 
-  $\\text{NH}_4^+$ 和 $\\text{C}_6\\text{H}_5\\text{NH}_3^+$ 的 $\\text{p}K_\\text{a}$ 分别约为 $9.25$、$4.6$。后者酸性较强，故苯胺的碱性弱于氨。
+  比较碱性也可用其共轭酸的 $\\mathrm pK_\\mathrm a$。
+
+  $$\\underset{\\mathrm pK_\\mathrm a\\approx9.25}{\\mathrm{NH_4^+}}\\quad\\underset{\\mathrm pK_\\mathrm a\\approx4.6}{\\mathrm{C_6H_5NH_3^+}}$$
+
+  $\\mathrm{C_6H_5NH_3^+}$ 的酸性较强，故碱性 $\\mathrm{NH_3\\gt C_6H_5NH_2}$。
 
   苯胺中，<ce style="color: var(--chem-blue);">氮原子的孤对电子</ce>与苯环共轭：
 
@@ -795,7 +809,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  将苯酚的羟基、苯胺的氨基各与苯环隔开一个<ce style="color: var(--chem-amber);">亚甲基</ce>，分别得到苯甲醇和苄胺。
+  若在苯环与 $\\mathrm{{-}OH}$、$\\mathrm{{-}NH_2}$ 之间各插入一个<ce style="color: var(--chem-amber);">$\\mathrm{{-}CH_2{-}}$</ce>：
 
   :::
   {
@@ -848,9 +862,11 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  [共轭中断](/learn/conjugation)后，苯甲醇失去质子，负电荷不能分散至苯环，故酸性弱于苯酚。苄胺结合质子无须破坏共轭，故碱性强于苯胺。
+  [共轭中断](/learn/conjugation)后，苯甲醇失去 $\\mathrm H^+$，负电荷不能分散至苯环。苄胺结合 $\\mathrm H^+$ 则无须破坏共轭。故
 
-  若在苯酚和苯胺的对位各引入一个<ce style="color: var(--chem-green);">硝基</ce>：
+  $$\\begin{aligned}\\text{酸性}\\quad&\\mathrm{PhCH_2OH\\lt PhOH}\\\\ \\text{碱性}\\quad&\\mathrm{PhCH_2NH_2\\gt PhNH_2}\\end{aligned}$$
+
+  若在苯酚和苯胺的对位各引入一个<ce style="color: var(--chem-green);">$\\mathrm{{-}NO_2}$</ce>：
 
   :::
   {
@@ -911,7 +927,7 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  硝基有利于分散苯氧负离子的负电荷，却使苯胺中氮原子的孤对电子更易向苯环离域，故前者酸性增强，后者碱性减弱。
+  $\\mathrm{{-}NO_2}$ 使苯氧负离子的负电荷进一步分散，也使苯胺中氮的孤对电子更易向苯环离域。故前者酸性增强，后者碱性减弱。
 
   乙酰胺中，<ce style="color: var(--chem-blue);">氮原子的孤对电子</ce>与<ce style="color: var(--chem-rust);">羰基</ce>共轭。
 
@@ -1111,7 +1127,7 @@ export const ACIDITY_BASICITY_TEXT = `
 
   咪唑与吡啶结合质子后均保留芳香性。前者还可由两个氮原子等价分担正电荷，故碱性较强。
 
-  以上比较的是同一溶剂中接受质子的能力。烷基虽有给电子诱导效应，水溶液中胺的碱性却不随烷基数目依次增大。例如下列三种胺的共轭酸：
+  水溶液中，胺的碱性并不随甲基数目依次增大。以下为三种胺的共轭酸。
 
   :::
   {
@@ -1144,7 +1160,9 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  甲基越多，<ce style="color: var(--chem-blue);">铵离子</ce>中能与水形成氢键的 $\\text{N}{-}\\text{H}$ 键越少，水分子也越难接近带正电荷的氮原子。综合诱导效应与水合等因素，室温下水溶液中碱性为二甲胺 $>$ 甲胺 $>$ 三甲胺。
+  甲基越多，给电子诱导效应越强，但<ce style="color: var(--chem-blue);">铵离子</ce>中能与水形成氢键的 $\\mathrm{N{-}H}$ 键越少，水合越不利。室温下水溶液中碱性为
+
+  $$\\mathrm{Me_2NH\\gt MeNH_2\\gt Me_3N}$$
 
   **同一分子中不同基团的电离**
 
@@ -1206,19 +1224,25 @@ export const ACIDITY_BASICITY_TEXT = `
   }
   :::
 
-  <ce style="color: var(--chem-rust);">羧基</ce>先失去质子，生成正、负电荷数相等的两性离子。继续加碱，<ce style="color: var(--chem-blue);">铵基</ce>再失去质子，生成阴离子。
+  <ce style="color: var(--chem-rust);">$\\mathrm{{-}COOH}$</ce> 先电离，生成两性离子，继而<ce style="color: var(--chem-blue);">$\\mathrm{{-}NH_3^+}$</ce> 电离。将上图三者依次记为 $\\mathrm{H_2A^+}$、$\\mathrm{HA}$、$\\mathrm{A^-}$。
 
-  对任一对共轭酸碱，由 $K_\\text{a}=[\\text{H}^+][\\text{A}^-]/[\\text{HA}]$ 得
+  由 $K_\\mathrm a=[\\mathrm H^+][\\mathrm A^-]/[\\mathrm{HA}]$ 得
 
   $$\\frac{[\\text{A}^-]}{[\\text{HA}]}=10^{\\text{pH}-\\text{p}K_\\text{a}}$$
 
-  甘氨酸的两级 $\\text{p}K_\\text{a}$ 约为 $2.3$ 和 $9.6$。$\\text{pH}=2.3$ 时左、中两式浓度相等，$\\text{pH}=9.6$ 时中、右两式浓度相等。两性离子在二者之间占优势。
+  甘氨酸的两级 $\\mathrm pK_\\mathrm a$ 约为 $2.3$ 和 $9.6$，故
 
-  阳、阴离子浓度相等时，甘氨酸所带的平均净电荷为零，此时的 $\\text{pH}$ 称为**等电点**（$\\text{pI}$）。将两级电离常数相乘：
+  $$\\begin{aligned}\\mathrm{pH}=2.3&\\quad [\\mathrm{H_2A^+}]=[\\mathrm{HA}]\\\\ \\mathrm{pH}=9.6&\\quad [\\mathrm{HA}]=[\\mathrm{A^-}]\\end{aligned}$$
 
-  $$K_{\\text{a}1}K_{\\text{a}2}=[\\text{H}^+]^2\\frac{[\\text{H}_2\\text{NCH}_2\\text{COO}^-]}{[{}^+\\text{H}_3\\text{NCH}_2\\text{COOH}]}=[\\text{H}^+]^2$$
+  $2.3\\lt\\mathrm{pH}\\lt9.6$ 时，两性离子占优势。
 
-  故甘氨酸的 $\\text{pI}\\approx(2.3+9.6)/2=5.95$。此时主要存在的两性离子仍含两个带电基团。
+  当 $[\\mathrm{H_2A^+}]=[\\mathrm{A^-}]$ 时，甘氨酸的平均净电荷为零，此时的 $\\mathrm{pH}$ 称为**等电点**（$\\mathrm{pI}$）。
+
+  $$K_{\\mathrm a1}K_{\\mathrm a2}=[\\mathrm H^+]^2\\frac{[\\mathrm A^-]}{[\\mathrm{H_2A^+}]}=[\\mathrm H^+]^2$$
+
+  $$\\mathrm{pI}=\\frac{\\mathrm pK_{\\mathrm a1}+\\mathrm pK_{\\mathrm a2}}2\\approx5.95$$
+
+  此时主要以 $\\mathrm{{}^+H_3NCH_2COO^-}$ 存在。
 
   ||| one A
   Q

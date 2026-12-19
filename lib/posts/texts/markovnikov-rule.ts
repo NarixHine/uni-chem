@@ -127,7 +127,7 @@ export const MARKOVNIKOV_RULE_TEXT = `
   }
   :::
 
-  对于双键两端含氢数相等的烯烃，也可通过比较碳正离子中间体的稳定性判断加成方向。
+  对于双键两端含氢数相等的烯烃，也可通过比较[碳正离子中间体的稳定性](/learn/carbanion-carbocation-stability)判断加成方向。
 
   ||| one A
   Q
