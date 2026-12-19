@@ -41,6 +41,7 @@ function MarkdownLink({ children, href, className, ...rest }: AnchorProps) {
 /** Overrides shared wherever flavored Markdown is rendered (no Glance). */
 export const FLAVOR_OVERRIDES = {
     a: { component: MarkdownLink },
+    ce: { component: 'span' },
     Visualizer: {
         component: Visualizer,
         props: { canvasStyle: { backgroundColor: 'transparent' } },

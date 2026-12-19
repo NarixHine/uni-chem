@@ -171,11 +171,11 @@ export function Quiz({ data, className }: QuizProps) {
                         核对答案
                     </Button>
                 ) : (
-                    <div className='flex flex-col gap-4'>
+                    <div className='flex flex-col gap-2'>
                         <div className='flex flex-wrap items-center justify-between gap-2'>
-                            <p role='status' className='text-sm font-semibold'>
+                            <span role='status' className='text-sm font-semibold'>
                                 {correct ? '回答正确' : `正确答案为 ${[...answerSet].join('、')}`}
-                            </p>
+                            </span>
                             <Button size='sm' variant='ghost' onPress={() => {
                                 setSelected(new Set())
                                 setSubmitted(false)

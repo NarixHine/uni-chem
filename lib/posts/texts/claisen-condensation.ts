@@ -1,5 +1,5 @@
 export const CLAISEN_CONDENSATION_TEXT = `
-  克莱森缩合是含有 $α\\text{-H}$ 的酯在强碱（如 $\\text{MeO}^-$）催化下，与另一分子酯发生缩合产生 $β$-酮酸酯的反应。总反应表现为亲核取代。
+  克莱森缩合是含有 $α\\text{-H}$ 的酯在强碱（如 $\\text{MeO}^-$）作用下，与另一分子酯发生缩合产生 $β$-酮酸酯的反应。总反应表现为亲核取代。
 
   以以下反应为例：
 
@@ -58,7 +58,7 @@ export const CLAISEN_CONDENSATION_TEXT = `
   }
   :::
 
-  碱性催化剂<ce style="color: var(--chem-green);">烷氧负离子</ce>夺取酯分子的酸性 <ce style="color: var(--chem-amber);">$α\\text{-H}$</ce>，释放出醇分子，并在 <ce style="color: var(--chem-blue);">$α$-碳原子</ce>上生成亲核性的碳负离子。
+  <ce style="color: var(--chem-green);">烷氧负离子</ce>夺取酯分子的酸性 <ce style="color: var(--chem-amber);">$α\\text{-H}$</ce>，释放出醇分子，并在 <ce style="color: var(--chem-blue);">$α$-碳原子</ce>上生成亲核性的碳负离子。
 
   :::
   {
@@ -214,7 +214,7 @@ export const CLAISEN_CONDENSATION_TEXT = `
   }
   :::
 
-  羰基是吸电子基团，夹在两个羰基中间的<ce style="color: var(--chem-amber);">氢</ce>酸性很强。碱性<ce style="color: var(--chem-green);">烷氧负离子</ce>会不可逆地夺取该 <ce style="color: var(--chem-blue);">$α$-碳原子</ce>上的另一个<ce style="color: var(--chem-amber);">质子</ce>，生成稳定的共轭烯醇负离子。
+  羰基是吸电子基团，夹在两个羰基中间的<ce style="color: var(--chem-amber);">氢</ce>酸性很强。碱性<ce style="color: var(--chem-green);">烷氧负离子</ce>可夺取该 <ce style="color: var(--chem-blue);">$α$-碳原子</ce>上的另一个<ce style="color: var(--chem-amber);">质子</ce>，生成稳定的共轭烯醇负离子。
 
   :::
   {
@@ -336,20 +336,20 @@ export const CLAISEN_CONDENSATION_TEXT = `
 
   ||| one B
   Q
-  $2\\text{ mol}$ $\\text{CH}_3\\text{COOC}_2\\text{H}_5$ 发生 $\\text{Claisen}$ 缩合反应（乙醇钠催化）生成 $\\text{CH}_3\\text{COCH}_2\\text{COOC}_2\\text{H}_5$ 需要加入（&nbsp;&nbsp;）$\\text{C}_2\\text{H}_5\\text{ONa}$。
+  由 $2\\text{ mol}$ 乙酸乙酯经 $\\text{Claisen}$ 缩合、酸化得到 $1\\text{ mol}$ 乙酰乙酸乙酯，理论上消耗的乙醇钠为（&nbsp;&nbsp;）。
 
   Sol
-  在碱性介质中，生成的 $1\\text{ mol}$ $\\text{CH}_3\\text{COCH}_2\\text{COOC}_2\\text{H}_5$ 会立即夺取 $1\\text{ mol}$ $\\text{C}_2\\text{H}_5\\text{ONa}$ 的质子。这一强放热步骤是推动平衡右移的主要因素。
+  乙氧负离子夺取乙酰乙酸乙酯两个羰基之间的一个质子，生成稳定的烯醇负离子，使缩合平衡正移。
 
-  因此，要使乙酸乙酯完全转化为产物，必须消耗稍多于 $1\\text{ mol}$ 的乙醇钠。
+  每生成 $1\\text{ mol}$ 该负离子，净消耗 $1\\text{ mol}$ 乙醇钠。酸化后所得乙酰乙酸乙酯的物质的量也为 $1\\text{ mol}$。
   A
   催化量
   B
-  大于 $1\\text{ mol}$
+  $1\\text{ mol}$
   C
-  大于 $2\\text{ mol}$
+  $2\\text{ mol}$
   D
-  大于 $3\\text{ mol}$
+  $3\\text{ mol}$
   |||
 
   ||| one B

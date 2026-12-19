@@ -1,4 +1,6 @@
 export const CHIRALITY_TEXT = `
+  [环己烷翻环](/learn/chair-conformation)时，取代基虽由直立变为平伏，但其在环上、下两侧的相对位置不变。原子连接方式相同的分子，有些空间排布上的差异不能通过单键旋转消除。
+
   乳酸的结构简式为 $\\text{CH}_3\\text{CH(OH)COOH}$。以下两种乳酸的原子连接方式完全相同，空间排布不同。
 
   :::

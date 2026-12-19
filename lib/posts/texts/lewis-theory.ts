@@ -9,6 +9,8 @@ export const LEWIS_THEORY = `
 
   $$\\text{CO}_3^{2-} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HCO}_3^- + \\text{OH}^-$$
 
+  上式中，$\\text{CO}_3^{2-}$ 接受质子生成其**共轭酸** $\\text{HCO}_3^-$，水失去质子生成其**共轭碱** $\\text{OH}^-$。
+
   而 $\\text{HCO}_3^-$ 表现为两性物质：
   
   $$\\text{HCO}_3^- + \\text{H}_2\\text{O} \\rightleftharpoons \\text{H}_2\\text{CO}_3 + \\text{OH}^-$$
