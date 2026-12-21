@@ -32,6 +32,7 @@ export interface VisualizerProps {
      */
     autoFit?: boolean
     interactive?: boolean
+    showHighlights?: boolean
 }
 
 type ChemDoodleGlobal = typeof ChemDoodle
@@ -289,6 +290,7 @@ export default function Visualizer({
     fitPadding = DEFAULT_FIT_PADDING,
     autoFit = true,
     interactive = true,
+    showHighlights = true,
 }: VisualizerProps) {
     const autoId = useId()
     const canvasId = id ?? `cd-${autoId.replace(/[:]/g, '')}`
@@ -397,6 +399,7 @@ export default function Visualizer({
                                 // own styles. Keep that answer consistent with the colored label.
                                 const atom = target.atoms[j]
                                 atom.isLabelVisible = () => true
+                                if (!showHighlights) continue
                                 atom.styles = Object.assign(
                                     new (chem.structures.Styles as new () => Record<
                                         string,
@@ -410,7 +413,7 @@ export default function Visualizer({
                                 )
                             }
                         }
-                        if (src.b && target.bonds) {
+                        if (showHighlights && src.b && target.bonds) {
                             for (let j = 0; j < src.b.length && j < target.bonds.length; j++) {
                                 const clr = src.b[j].clr
                                 if (clr) {
@@ -481,6 +484,7 @@ export default function Visualizer({
     }, [
         canvasId,
         stableMol,
+        showHighlights,
         canvasStyle,
         moleculeStyle,
         scriptSrc,

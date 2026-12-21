@@ -21,32 +21,32 @@ export interface QuizProps {
     className?: string
 }
 
-const overrides = {
-    Visualizer: { component: Visualizer },
-    inlinemath: { component: Math },
-    blockmath: { component: Math, props: { block: true } },
+const optionDiagram = {
+    canvasStyle: { backgroundColor: 'transparent' },
+    fitPadding: 6,
+    autoFit: false,
+    interactive: false,
 }
 
-const optionOverrides = {
-    Visualizer: {
-        component: Visualizer,
-        props: {
-            canvasStyle: { backgroundColor: 'transparent' },
-            fitPadding: 6,
-            autoFit: false,
-            interactive: false,
+function MiniMarkdown({
+    children,
+    submitted,
+    option = false,
+}: {
+    children: string
+    submitted: boolean
+    option?: boolean
+}) {
+    const overrides = {
+        Visualizer: {
+            component: Visualizer,
+            props: { ...(option && optionDiagram), showHighlights: submitted },
         },
-    },
-    inlinemath: { component: Math },
-    blockmath: { component: Math, props: { block: true } },
-}
+        inlinemath: { component: Math },
+        blockmath: { component: Math, props: { block: true } },
+    }
 
-function MiniMarkdown({ children }: { children: string }) {
     return <MarkdownToJSX options={{ overrides }}>{children}</MarkdownToJSX>
-}
-
-function OptionMarkdown({ children }: { children: string }) {
-    return <MarkdownToJSX options={{ overrides: optionOverrides }}>{children}</MarkdownToJSX>
 }
 
 export function Quiz({ data, className }: QuizProps) {
@@ -102,7 +102,7 @@ export function Quiz({ data, className }: QuizProps) {
 
             <Card.Content>
                 <div className='dark:prose-invert prose prose-p:not-last:mb-2 prose-p:mt-0 prose-ol:my-0 prose-li:my-0 max-w-none'>
-                    <MiniMarkdown>{quiz.question}</MiniMarkdown>
+                    <MiniMarkdown submitted={submitted}>{quiz.question}</MiniMarkdown>
                 </div>
             </Card.Content>
 
@@ -141,7 +141,7 @@ export function Quiz({ data, className }: QuizProps) {
                                         !showMissed &&
                                         !showWrong &&
                                         isSelected &&
-                                        'border-accent bg-accent text-accent-foreground',
+                                        'border-foreground bg-foreground text-background',
                                     !showCorrect &&
                                         !showMissed &&
                                         !showWrong &&
@@ -152,7 +152,7 @@ export function Quiz({ data, className }: QuizProps) {
                                 {showMissed ? '漏' : opt.letter}
                             </span>
                             <div className='not-prose min-w-0 flex-1 overflow-x-auto text-left text-wrap'>
-                                <OptionMarkdown>{opt.content}</OptionMarkdown>
+                                <MiniMarkdown submitted={submitted} option>{opt.content}</MiniMarkdown>
                             </div>
                         </Button>
                     )
@@ -189,7 +189,7 @@ export function Quiz({ data, className }: QuizProps) {
                                     解析
                                 </span>
                                 <div className='prose dark:prose-invert prose-p:not-last:mb-2 prose-p:mt-0 prose-ol:my-0 prose-li:my-0 max-w-none'>
-                                    <MiniMarkdown>{quiz.explanation}</MiniMarkdown>
+                                    <MiniMarkdown submitted>{quiz.explanation}</MiniMarkdown>
                                 </div>
                             </div>
                         )}
